@@ -7,6 +7,7 @@ description: 'Turns reverse-engineering findings into durable YARA detections: s
   hunting rules.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - yara
@@ -45,6 +46,14 @@ shared across unrelated families) as your primary anchor — they cause drift an
 - The `yara` engine (and ideally `yara-python`) for testing.
 - A small corpus: target samples (true positives) and clean/unrelated files (false-positive
   control).
+
+## Safety & Handling
+
+- Keep the malicious test corpus inside an isolated analysis lab and separate it from clean
+  control files.
+- Validate rules by scanning inert files; never execute samples to obtain a match.
+- Preserve source hashes and do not embed sensitive evidence or live network indicators in
+  rule metadata shared outside the lab.
 
 ## Workflow
 

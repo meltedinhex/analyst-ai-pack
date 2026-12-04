@@ -6,6 +6,7 @@ description: 'Analyzes loader and dropper samples by identifying staging behavio
   map multi-stage delivery behavior.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - loader

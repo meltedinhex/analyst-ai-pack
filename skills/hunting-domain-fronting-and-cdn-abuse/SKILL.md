@@ -6,6 +6,7 @@ description: 'Hunts for domain fronting and CDN abuse by detecting TLS SNI versu
   to mask C2.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - domain-fronting

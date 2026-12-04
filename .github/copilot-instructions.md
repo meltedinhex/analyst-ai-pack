@@ -36,6 +36,8 @@ Keep the repo green and follow the conventions:
 - Frontmatter: `name` (kebab == folder), `description` (ends with an "Activates for …" trigger),
   `domain: cybersecurity`, `subdomain` (one of the four), `tags`, `version`, `author`, `license`,
   and framework IDs (`mitre_attack`, `d3fend`, optional `car`).
+- Declare `sample_handling: true|false` for the whole workflow. A true value requires a
+  nonempty `Safety & Handling` section between `Prerequisites` and `Workflow`.
 - Body sections in order: `When to Use` (with **Do not use**), `Prerequisites`,
   `Safety & Handling` (sample-handling skills), `Workflow`, `Validation`, `Pitfalls`, `References`.
 - Scripts are **standard-library only** (optional deps degrade gracefully) and never execute the
@@ -43,8 +45,10 @@ Keep the repo green and follow the conventions:
 
 ```bash
 python tools/lint-skills.py --all
+python tools/test-lint-skills.py
 python tools/build-index.py && python tools/build-catalog.py && python tools/build-navigator-layer.py
 python tools/smoke-test.py
+python tools/test-reliability.py
 ```
 
 See `AGENTS.md` (full operating guide) and `CONTRIBUTING.md` (originality rules).

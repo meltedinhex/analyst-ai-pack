@@ -6,6 +6,7 @@ description: 'Prepares indicators of compromise for safe sharing: defanging URLs
   a report, or export indicators for sharing.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: false
 tags:
   - lab-foundations
   - ioc

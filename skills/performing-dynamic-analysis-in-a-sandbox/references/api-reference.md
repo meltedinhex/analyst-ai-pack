@@ -25,6 +25,9 @@ detonates a sample.
 ### `summarize(report)`
 Extracts the process tree, signatures, network IOCs (hosts/domains/URLs), and dropped files
 from a behavioral report, tolerating partial schemas.
+Network IOC lists are defanged, including mixed-case HTTP schemes, without mutating
+the source report. Other fields, such as process commands, remain evidence text and
+must be reviewed before sharing.
 
 ## Usage
 

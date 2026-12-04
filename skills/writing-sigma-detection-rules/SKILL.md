@@ -6,6 +6,7 @@ description: 'Converts hunt findings into portable Sigma detection rules: choosi
   convert a hunt to a detection, or create portable SIEM detection logic.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - sigma

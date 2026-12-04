@@ -6,6 +6,7 @@ description: 'Locates candidate encryption keys in a binary by finding high-entr
   key in a sample, or recover hardcoded crypto material.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - key-extraction

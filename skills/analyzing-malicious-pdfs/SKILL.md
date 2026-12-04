@@ -6,6 +6,7 @@ description: 'Analyzes malicious PDF documents: parsing the object structure for
   PDF, inspect PDF JavaScript, or extract embedded payloads from a PDF.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - pdf

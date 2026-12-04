@@ -28,12 +28,16 @@ defanged config from a sample. It reads bytes statically and executes nothing.
 
 - **blob**: `offset`+`length` or `marker`+`length` (searches for the marker).
 - **decode**: ordered `xor` (single-byte `0x..` or multi-byte string key) and `base64` layers.
-- **fields**: `str`, `u16`, `u32` (little-endian), `ipv4`. URL/IP fields are defanged.
+- **fields**: `str`, `u16`, `u32` (little-endian), `ipv4`. URL, domain-like, and IPv4
+  string values are defanged, including mixed-case HTTP schemes. Matching is conservative:
+  dotted filenames can resemble domains; retain original evidence separately.
 
 ## Core functions
 
 ### `extract(path, spec)`
 Locates the blob, applies decode layers, parses fields, returns the config.
+Negative or out-of-bounds blob/field ranges and empty XOR keys raise `ValueError`.
+The CLI exits `2` with a JSON diagnostic on stderr instead of a traceback or partial config.
 
 ## Usage
 

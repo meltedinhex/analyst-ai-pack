@@ -6,6 +6,7 @@ description: 'Hunts for Windows persistence across autostart locations: Run keys
   autostart extensibility points, or find malware autoruns on Windows.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - persistence

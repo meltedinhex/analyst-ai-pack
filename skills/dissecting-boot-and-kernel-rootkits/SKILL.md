@@ -6,6 +6,7 @@ description: 'Analyzes bootkit and rootkit samples by identifying boot-process t
   stealth components.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - bootkit

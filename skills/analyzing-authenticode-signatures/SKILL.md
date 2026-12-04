@@ -6,6 +6,7 @@ description: 'Analyzes Windows Authenticode signatures on PE files: checking for
   signature, verify Authenticode, or assess signer trust on a PE.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - authenticode

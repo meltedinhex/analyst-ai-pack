@@ -6,6 +6,7 @@ description: 'Defeats control-flow-flattening obfuscation by identifying the dis
   or recover original control flow from a dispatcher loop.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: false
 tags:
   - reverse-engineering
   - obfuscation

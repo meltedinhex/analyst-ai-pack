@@ -6,6 +6,7 @@ description: 'Automates radare2/rizin analysis through r2pipe to script function
   xrefs from binaries.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - radare2

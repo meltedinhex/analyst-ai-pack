@@ -6,6 +6,7 @@ description: 'Hunts for Active Directory credential and replication attacks — 
   hunt DCSync, detect golden/silver tickets, or find Active Directory replication abuse.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - active-directory

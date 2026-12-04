@@ -6,6 +6,7 @@ description: 'Analyzes position-independent shellcode: disassembling raw bytes a
   raw position-independent code, or emulate a shellcode blob.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - shellcode
@@ -46,6 +47,14 @@ stream at a known base and disassemble/emulate.
 - Capstone (`pip install capstone`) for disassembly; Unicorn (`pip install unicorn`) for
   emulation.
 - Knowledge of the likely architecture/bitness (x86 vs x64) and calling context.
+
+## Safety & Handling
+
+- Keep shellcode and recovered stages inside an isolated analysis VM; never invoke them
+  natively on the host.
+- Emulation is not a substitute for VM isolation. Do not bridge emulated network or API
+  activity to live services.
+- Preserve the original blob, hash recovered stages, and defang network indicators in reports.
 
 ## Workflow
 

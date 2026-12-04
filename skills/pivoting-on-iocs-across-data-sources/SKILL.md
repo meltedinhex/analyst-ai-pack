@@ -6,6 +6,7 @@ description: 'Pivots on indicators of compromise across multiple data sources by
   or expand an investigation from a seed indicator set.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - ioc-pivoting

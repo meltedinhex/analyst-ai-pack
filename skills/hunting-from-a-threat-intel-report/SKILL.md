@@ -7,6 +7,7 @@ description: 'Operationalizes a threat intelligence report into hunts: extractin
   detections.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - threat-intelligence

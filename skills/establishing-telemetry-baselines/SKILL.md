@@ -6,6 +6,7 @@ description: 'Establishes behavioral baselines from historical telemetry (proces
   activity, or compute frequency baselines for anomaly hunting.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - baselining

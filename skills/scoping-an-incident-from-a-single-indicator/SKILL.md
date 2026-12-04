@@ -6,6 +6,7 @@ description: 'Expands one indicator into the full scope of an incident: pivoting
   IOC, or determine the blast radius of a detection.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: false
 tags:
   - lab-foundations
   - incident-response

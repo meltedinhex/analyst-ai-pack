@@ -6,6 +6,7 @@ description: 'Hunts for malicious WMI permanent event subscription persistence b
   WMI persistence, detect event consumer backdoors, or analyze WMI subscription telemetry.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - wmi

@@ -6,6 +6,7 @@ description: 'Tracks adversary C2 and staging infrastructure by clustering indic
   pivot on infrastructure attributes to find related hosts.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - infrastructure

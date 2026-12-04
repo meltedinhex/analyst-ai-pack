@@ -6,6 +6,7 @@ description: 'Identifies a sample''s true file type independent of its extension
   file type, check magic bytes, or detect a disguised/spoofed extension.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: true
 tags:
   - lab-foundations
   - file-type

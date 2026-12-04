@@ -24,27 +24,46 @@ def _entropy(s: str) -> float:
 
 
 def _read_zeek(path: str) -> list[dict]:
-    text = Path(path).read_text(encoding="utf-8-sig", errors="replace")
+    text = Path(path).read_text(encoding="utf-8-sig")
     stripped = text.lstrip()
-    if stripped[:1] in "{[":
-        rows = []
-        for line in text.splitlines():
-            line = line.strip()
-            if line:
+    if not stripped:
+        raise ValueError(f"{path}: empty telemetry file")
+    if Path(path).suffix.lower() in (".json", ".jsonl", ".ndjson") or stripped[0] in "{[":
+        try:
+            document = json.loads(text)
+        except json.JSONDecodeError:
+            rows = []
+            for number, line in enumerate(text.splitlines(), 1):
+                if not line.strip():
+                    continue
                 try:
                     rows.append(json.loads(line))
-                except json.JSONDecodeError:
-                    continue
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"{path}: line {number}: invalid JSON: {exc.msg}") from exc
+        else:
+            rows = document if isinstance(document, list) else [document]
+        for number, row in enumerate(rows, 1):
+            if not isinstance(row, dict):
+                raise ValueError(f"{path}: record {number}: expected a JSON object")
         return rows
     # TSV with #fields header
     fields = []
     rows = []
-    for line in text.splitlines():
+    for number, line in enumerate(text.splitlines(), 1):
         if line.startswith("#fields"):
             fields = line.split("\t")[1:]
-        elif line and not line.startswith("#") and fields:
+            if (not fields or any(not field.strip() for field in fields)
+                    or len(set(fields)) != len(fields)):
+                raise ValueError(f"{path}: line {number}: invalid Zeek field header")
+        elif line and not line.startswith("#"):
+            if not fields:
+                raise ValueError(f"{path}: line {number}: missing Zeek #fields header")
             values = line.split("\t")
+            if len(values) != len(fields):
+                raise ValueError(f"{path}: line {number}: TSV field count mismatch")
             rows.append(dict(zip(fields, values)))
+    if not fields:
+        raise ValueError(f"{path}: missing Zeek #fields header")
     return rows
 
 
@@ -104,4 +123,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
+        sys.exit(2)

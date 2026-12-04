@@ -6,6 +6,7 @@ description: 'Analyzes a PE file''s import and export tables to infer capability
   inspect the IAT/exports, or infer capability from API usage.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - pe

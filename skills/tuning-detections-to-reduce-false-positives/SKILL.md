@@ -6,6 +6,7 @@ description: 'Tunes noisy detections by analyzing historical alert data to quant
   recommend filters.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - detection-engineering

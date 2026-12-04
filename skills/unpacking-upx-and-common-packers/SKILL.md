@@ -6,6 +6,7 @@ description: 'Identifies and unpacks packed binaries: detecting packers from sec
   recover the original binary from UPX or a custom packer.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - unpacking
@@ -45,6 +46,14 @@ references:
 - Packer detection (Detect It Easy, or the bundled section/entropy heuristics).
 - `upx` for standard UPX; x64dbg + Scylla for manual unpacking (see the x64dbg skill).
 - Isolated lab.
+
+## Safety & Handling
+
+- Unpack inert copies inside an isolated analysis VM; preserve the packed original and its hash.
+- Treat every unpacked file as live malware and keep it in controlled lab storage.
+- Any separate runtime debugging must remain inside an isolated victim VM with no live egress
+  or host-sharing features. Never launch packed or unpacked samples on the host.
+- Defang recovered network indicators before sharing them.
 
 ## Workflow
 

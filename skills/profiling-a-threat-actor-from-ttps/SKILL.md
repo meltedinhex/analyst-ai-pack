@@ -6,6 +6,7 @@ description: 'Profiles a threat actor by aggregating observed ATT&CK techniques 
   groups, or estimate attribution from technique overlap.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - threat-actor

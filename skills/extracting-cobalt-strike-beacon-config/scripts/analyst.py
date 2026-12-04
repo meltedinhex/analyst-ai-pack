@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -45,11 +46,15 @@ def _parse_table(buf: bytes) -> dict | None:
     out: dict = {}
     off = 0
     parsed = 0
+    seen = set()
     while off + 6 <= len(buf):
         index, vtype, length = struct.unpack_from(">HHH", buf, off)
         off += 6
         if index == 0 and vtype == 0 and length == 0:
-            break
+            return out if parsed >= 5 else None
+        if off + length > len(buf) or index == 0 or index in seen:
+            return None
+        seen.add(index)
         if vtype == TYPE_SHORT and length == 2:
             (val,) = struct.unpack_from(">H", buf, off)
         elif vtype == TYPE_INT and length == 4:
@@ -63,8 +68,8 @@ def _parse_table(buf: bytes) -> dict | None:
         name = SETTINGS.get(index, f"Setting_{index}")
         out[name] = val
         if parsed > 128:
-            break
-    return out if parsed >= 5 else None
+            return None
+    return out if parsed >= 5 and off == len(buf) else None
 
 
 def extract_config(data: bytes) -> dict | None:
@@ -74,12 +79,16 @@ def extract_config(data: bytes) -> dict | None:
         # the table begins with index=1 (BeaconType), type=1 (short), len=2
         marker = struct.pack(">HHH", 1, TYPE_SHORT, 2)
         pos = decoded.find(marker)
-        if pos == -1:
-            continue
-        cfg = _parse_table(decoded[pos:])
-        if cfg:
-            cfg["_xor_key"] = key
-            return cfg
+        while pos != -1:
+            cfg = _parse_table(decoded[pos:])
+            if cfg:
+                if isinstance(cfg.get("C2Server"), str):
+                    server = re.sub(r"https?://", lambda match: match[0].lower().replace(
+                        "http", "hxxp"), cfg["C2Server"], flags=re.I)
+                    cfg["C2Server"] = server.replace("[.]", ".").replace(".", "[.]")
+                cfg["_xor_key"] = key
+                return cfg
+            pos = decoded.find(marker, pos + 1)
     return None
 
 
@@ -101,4 +110,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
+        sys.exit(2)

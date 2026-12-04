@@ -6,6 +6,7 @@ description: 'Statically analyzes Linux ELF malware: ELF header and sections, dy
   malware, or shared object.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware
   - static-analysis

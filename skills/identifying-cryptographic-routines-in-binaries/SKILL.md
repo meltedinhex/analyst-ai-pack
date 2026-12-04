@@ -6,6 +6,7 @@ description: 'Identifies cryptographic algorithms embedded in a binary by scanni
   detect which encryption algorithm a sample uses.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - cryptography

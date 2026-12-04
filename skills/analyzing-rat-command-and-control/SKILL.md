@@ -6,6 +6,7 @@ description: 'Analyzes remote access trojan command-and-control by mapping the R
   handler, or identify remote-access capabilities and C2 transport.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - rat

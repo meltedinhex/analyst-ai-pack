@@ -6,6 +6,7 @@ description: 'Hunts malicious PowerShell using script-block (EID 4104) and modul
   analyze script-block logs, or detect encoded command abuse.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - powershell

@@ -6,6 +6,7 @@ description: 'Establishes a disciplined malware sample repository: content-addre
   malware repository, manage samples, or track sample metadata and provenance.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: true
 tags:
   - lab-foundations
   - sample-management

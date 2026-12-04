@@ -6,6 +6,7 @@ description: 'Emulates position-independent shellcode in a controlled CPU emulat
   unpacked at runtime by shellcode.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - shellcode

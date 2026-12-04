@@ -6,6 +6,7 @@ description: 'Analyzes malicious Office documents by extracting and reviewing VB
   maldoc.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware
   - maldoc

@@ -6,6 +6,7 @@ description: 'Reverse engineers binaries with Binary Ninja using its analysis st
   API, or work with its intermediate languages.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - binary-ninja

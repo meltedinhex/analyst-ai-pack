@@ -6,6 +6,7 @@ description: 'Carves injected PE images and position-independent shellcode from 
   dumped payload for analysis.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - shellcode

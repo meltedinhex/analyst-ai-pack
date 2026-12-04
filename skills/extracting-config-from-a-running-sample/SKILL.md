@@ -6,6 +6,7 @@ description: 'Extracts an embedded malware configuration (C2 hosts, ports, campa
   from a running sample, or decode an in-memory configuration block.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - config-extraction

@@ -6,6 +6,7 @@ description: 'Computes cryptographic and fuzzy fingerprints for malware samples:
   or fingerprint files for similarity clustering.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: true
 tags:
   - lab-foundations
   - hashing

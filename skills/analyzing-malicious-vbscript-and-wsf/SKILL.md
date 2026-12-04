@@ -6,6 +6,7 @@ description: 'Analyzes malicious VBScript, WSF, and HTA scripts: parsing WSF/HTA
   or investigate a Windows Script Host dropper.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - vbscript

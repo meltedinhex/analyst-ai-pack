@@ -6,6 +6,7 @@ description: 'Hunts for Linux persistence by inspecting cron, systemd units, she
   autostart and authorized_keys entries.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - linux

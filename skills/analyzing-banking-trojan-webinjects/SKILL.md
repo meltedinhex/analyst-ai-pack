@@ -6,6 +6,7 @@ description: 'Analyzes banking trojan webinject configurations to extract target
   and credential-theft injections.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - banking-trojan

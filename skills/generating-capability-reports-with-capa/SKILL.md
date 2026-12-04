@@ -6,6 +6,7 @@ description: 'Uses capa to identify malware capabilities from a binary: running 
   capability report, or map a sample''s behaviors to ATT&CK automatically.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - capa

@@ -6,6 +6,7 @@ description: 'Hunts for lateral movement via remote service creation, admin shar
   remote execution over SMB and WMI.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - lateral-movement

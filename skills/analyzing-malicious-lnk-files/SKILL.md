@@ -6,6 +6,7 @@ description: 'Analyzes weaponized Windows shortcut (.lnk) files: parsing the she
   analyze a malicious LNK, parse a shortcut file, or extract a command from a .lnk.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - lnk

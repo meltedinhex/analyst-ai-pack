@@ -6,6 +6,7 @@ description: 'Builds reusable malware configuration extractors by applying a dec
   a spec-driven configuration extraction.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - config-extraction

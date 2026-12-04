@@ -6,6 +6,7 @@ description: 'Manually unpacks a runtime-packed Windows binary by finding the or
   generic tools cannot handle.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - unpacking

@@ -6,6 +6,7 @@ description: 'Detects process injection in a memory image by identifying private
   triage suspicious executable regions in a memory image.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - memory-forensics
