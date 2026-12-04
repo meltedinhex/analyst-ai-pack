@@ -6,6 +6,7 @@ description: 'Extracts and interprets a Cobalt Strike Beacon configuration: deco
   analyze a Cobalt Strike beacon, extract beacon config, or interpret malleable C2 settings.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware
   - cobalt-strike

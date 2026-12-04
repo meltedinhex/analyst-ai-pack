@@ -21,7 +21,10 @@ Returns the indicator type via ordered regex checks (hash first to avoid domain 
 Defangs network indicators (`http`→`hxxp`, `.`→`[.]`, `@`→`[at]`); leaves hashes untouched.
 
 ### `process(lines)`
-Deduplicates and produces typed, defanged records.
+Deduplicates and produces typed, defanged records. Both `value` and `defanged` contain
+the safe representation; raw network indicators are not included. Hashes are unchanged.
+HTTP scheme matching is case-insensitive, and already-defanged indicators are recognized
+and remain stable when processed again.
 
 ## Usage
 

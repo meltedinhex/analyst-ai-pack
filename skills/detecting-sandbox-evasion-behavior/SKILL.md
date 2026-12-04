@@ -6,6 +6,7 @@ description: 'Detects sandbox and analysis evasion techniques in a sample by sca
   or anti-debug checks, or explain why a sample did not detonate.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - evasion

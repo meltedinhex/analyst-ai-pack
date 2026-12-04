@@ -6,6 +6,7 @@ description: 'Frames a structured, testable threat-hunting hypothesis: grounding
   hypothesis, or plan a hypothesis-driven hunt.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - hypothesis

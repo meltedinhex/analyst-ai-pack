@@ -6,6 +6,7 @@ description: 'Hunts for credential dumping by detecting LSASS process access wit
   access, or find Mimikatz/comsvcs MiniDump activity.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - credential-access

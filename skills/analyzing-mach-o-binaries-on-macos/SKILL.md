@@ -6,6 +6,7 @@ description: 'Statically analyzes macOS Mach-O malware: parsing the header and l
   inspect macOS malware, or parse load commands and entitlements.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - mach-o

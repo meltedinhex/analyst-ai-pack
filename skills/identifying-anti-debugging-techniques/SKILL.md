@@ -6,6 +6,7 @@ description: 'Identifies and bypasses anti-debugging and anti-analysis checks in
   checks, or analyze evasion that blocks a debugger.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - anti-debugging
@@ -44,6 +45,13 @@ faking the expected result is usually safer than deleting the check.
 - x64dbg (with anti-debug plugins like ScyllaHide) inside the victim VM.
 - A disassembler to locate checks statically.
 - Familiarity with the Windows PEB and debug APIs.
+
+## Safety & Handling
+
+- Perform static inspection inside an isolated lab and never run a suspect sample on the host.
+- Any separate debugger session must remain inside a snapshot-based victim VM with no live
+  egress, shared folders, or clipboard integration.
+- Preserve the original binary, keep derived artifacts inside the lab, and defang reported IOCs.
 
 ## Workflow
 

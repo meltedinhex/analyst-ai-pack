@@ -6,6 +6,7 @@ description: 'Analyzes how a ransomware sample encrypts files: identifying the c
   ransomware encryption, assess decryptability, or study ransomware behavior.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware
   - ransomware

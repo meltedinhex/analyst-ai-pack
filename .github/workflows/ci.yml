@@ -27,6 +27,9 @@ jobs:
       - name: Lint all skills
         run: python tools/lint-skills.py --all
 
+      - name: Test skill validation rules
+        run: python tools/test-lint-skills.py
+
       - name: Verify index.json is current
         run: python tools/build-index.py --check
 
@@ -42,6 +45,9 @@ jobs:
 
       - name: Smoke-test all skill scripts
         run: python tools/smoke-test.py
+
+      - name: Run offline reliability regressions
+        run: python tools/test-reliability.py
 
       - name: Smoke-test the analyst-pack CLI
         run: |

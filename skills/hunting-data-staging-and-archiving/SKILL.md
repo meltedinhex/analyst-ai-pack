@@ -6,6 +6,7 @@ description: 'Hunts for pre-exfiltration data staging and archiving by detecting
   detect pre-exfil archiving, or find collection and compression before exfiltration.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - data-staging

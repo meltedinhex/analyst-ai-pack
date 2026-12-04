@@ -173,6 +173,33 @@ python tools/analyst-pack.py build                             # rebuild index/c
 The `show` command reports script-help failures on stderr and returns the script's
 nonzero exit status, so a broken skill cannot silently appear to load successfully.
 
+## Telemetry reliability
+
+The CSV/JSON telemetry hunters, baseliner, IOC pivot, and tuning tool accept CSV, JSON
+objects, JSON arrays of objects, and JSON-lines (`.jsonl` / `.ndjson`). Invalid JSON,
+non-object records, duplicate/empty CSV headers, inconsistent CSV field counts, invalid
+UTF-8, and empty files fail explicitly instead of producing an empty successful hunt.
+On these input errors, the CLI exits with code `2`, writes a JSON diagnostic to stderr,
+and does not emit a result to stdout. Zeek analysis applies the same JSON checks and
+requires a valid `#fields` header and matching field counts for TSV logs.
+
+Authentication and Kerberoasting hunts require account, source/client, and timestamp
+fields for relevant events. Both sort events chronologically and use an inclusive
+five-minute sliding window by default; change it with `--window-seconds`. Timestamps
+may be Unix epoch seconds or ISO 8601 strings; timezone-free ISO strings are treated as
+UTC. Supported timestamp fields are `timestamp`, `TimeCreated`, `UtcTime`, `EventTime`,
+`@timestamp`, `ts`, and `time`.
+
+Run the offline reliability regression suite with:
+
+```bash
+python tools/test-reliability.py
+```
+
+The IOC sharing tool emits defanged values in both `value` and `defanged`; it no longer
+includes the raw indicator. Sandbox IOC lists and extracted URL/domain/IP fields are
+also defanged. Preserve original evidence separately when an exact raw value is needed.
+
 ## Creating a skill
 
 ```bash

@@ -6,6 +6,7 @@ description: 'Extracts ASCII and Unicode strings from a binary and classifies th
   classify strings output, or pull human-readable artifacts from a sample.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - strings

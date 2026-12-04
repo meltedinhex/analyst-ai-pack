@@ -6,6 +6,7 @@ description: 'Hunts for Cobalt Strike beacon traffic by detecting default stager
   default Malleable C2 indicators.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - cobalt-strike

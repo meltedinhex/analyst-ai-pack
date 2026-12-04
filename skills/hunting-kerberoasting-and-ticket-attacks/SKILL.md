@@ -6,6 +6,7 @@ description: 'Hunts for Kerberoasting and related ticket attacks by analyzing Ke
   RC4 ticket requests, or find SPN-targeting credential attacks.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - kerberoasting
@@ -40,8 +41,8 @@ separate hunt; this focuses on 4769 TGS requests.
 
 ## Prerequisites
 
-- Event ID 4769 records with account name, service name (SPN), ticket encryption type, and client
-  address.
+- Event ID 4769 records with account name, service name (SPN), ticket encryption type, client
+  address, and timestamp.
 
 ## Workflow
 
@@ -56,8 +57,11 @@ and computes per-account SPN request volume.
 
 ### Step 2: Detect bulk SPN targeting
 
-Surface accounts requesting tickets for many distinct SPNs in a short window (a single user
-enumerating service accounts).
+Sort events chronologically and surface account/client pairs requesting many distinct SPNs
+within an inclusive five-minute sliding window (`--window-seconds` overrides it). The
+suspicion flag requires RC4 requests from that same pair in that window, not unrelated
+activity elsewhere in the input. Malformed input and missing required fields fail explicitly;
+see the API reference for supported timestamp fields and formats.
 
 ### Step 3: Confirm
 

@@ -6,6 +6,7 @@ description: 'Hunts for unusual outbound network connections by flagging direct-
   suspicious egress, or find anomalous external connections.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - network

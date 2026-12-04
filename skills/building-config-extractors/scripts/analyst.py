@@ -9,20 +9,26 @@ Spec format:
              {"name": "port", "offset": 64, "type": "u16"},
              {"name": "ip", "offset": 66, "type": "ipv4"}]
 }
-Reads sample bytes statically; executes nothing. Defangs url/ipv4 string fields.
+Reads sample bytes statically; executes nothing. Defangs URL/domain/IPv4 string fields.
 """
 from __future__ import annotations
 
 import argparse
 import base64
 import json
+import re
 import struct
 import sys
 from pathlib import Path
 
 
+def _slice(data: bytes, start: int, length: int) -> bytes:
+    if start < 0 or length < 0 or start > len(data) or length > len(data) - start:
+        raise ValueError(f"range offset={start}, length={length} exceeds {len(data)} bytes")
+    return data[start:start + length]
+
+
 def _locate_blob(data: bytes, blob: dict) -> bytes:
-    length = blob.get("length")
     if "marker" in blob:
         marker = blob["marker"].encode("latin-1")
         idx = data.find(marker)
@@ -31,7 +37,8 @@ def _locate_blob(data: bytes, blob: dict) -> bytes:
         start = idx + len(marker)
     else:
         start = int(blob.get("offset", 0))
-    return data[start:start + length] if length else data[start:]
+    length = int(blob["length"]) if blob.get("length") else len(data) - start
+    return _slice(data, start, length)
 
 
 def _apply_decode(blob: bytes, layers: list[dict]) -> bytes:
@@ -42,6 +49,8 @@ def _apply_decode(blob: bytes, layers: list[dict]) -> bytes:
             key = layer["key"]
             key_bytes = (bytes([int(key, 0)]) if isinstance(key, str) and key.startswith("0x")
                          else key.encode("latin-1") if isinstance(key, str) else bytes([key]))
+            if not key_bytes:
+                raise ValueError("XOR key must not be empty")
             out = bytes(b ^ key_bytes[i % len(key_bytes)] for i, b in enumerate(out))
         elif kind == "base64":
             out = base64.b64decode(out + b"===")
@@ -51,7 +60,9 @@ def _apply_decode(blob: bytes, layers: list[dict]) -> bytes:
 
 
 def _defang(s: str) -> str:
-    return s.replace("http", "hxxp").replace(".", "[.]")
+    s = re.sub(r"https?://", lambda match: match[0].lower().replace("http", "hxxp"),
+               s, flags=re.I)
+    return s.replace("[.]", ".").replace(".", "[.]")
 
 
 def _parse_field(blob: bytes, field: dict):
@@ -59,18 +70,18 @@ def _parse_field(blob: bytes, field: dict):
     ftype = field.get("type", "str")
     if ftype == "str":
         length = int(field.get("length", 0))
-        raw = blob[off:off + length] if length else blob[off:]
+        raw = _slice(blob, off, length if length else len(blob) - off)
         value = raw.split(b"\x00", 1)[0].decode("latin-1", "ignore").strip()
-        # Defang only string fields that carry a URL or dotted-quad endpoint.
-        if "http" in value or value.count(".") == 3:
+        if (re.match(r"https?://", value, re.I) or value.count(".") == 3
+                or re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", value, re.I)):
             value = _defang(value)
         return value
     if ftype == "u16":
-        return struct.unpack_from("<H", blob, off)[0]
+        return struct.unpack("<H", _slice(blob, off, 2))[0]
     if ftype == "u32":
-        return struct.unpack_from("<I", blob, off)[0]
+        return struct.unpack("<I", _slice(blob, off, 4))[0]
     if ftype == "ipv4":
-        return _defang(".".join(str(b) for b in blob[off:off + 4]))
+        return _defang(".".join(str(b) for b in _slice(blob, off, 4)))
     raise ValueError("unknown field type: %s" % ftype)
 
 
@@ -94,4 +105,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError) as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
+        sys.exit(2)

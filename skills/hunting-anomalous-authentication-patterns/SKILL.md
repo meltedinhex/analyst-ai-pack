@@ -6,6 +6,7 @@ description: 'Hunts for anomalous authentication such as password spraying, brut
   brute force, or find suspicious authentication patterns.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - authentication
@@ -53,8 +54,11 @@ to find patterns, not individual events.
 python scripts/analyst.py hunt logons.csv
 ```
 
-Computes failures per account, distinct accounts targeted per source (spray signal), and
-failure→success transitions per account (possible compromise).
+Sorts events chronologically and computes failures per account/source, distinct accounts
+targeted per source (spray signal), and failure-to-success transitions for the same
+account/source within an inclusive five-minute sliding window. Override the window with
+`--window-seconds`. Missing account/source/timestamp fields and malformed input fail
+explicitly; see the API reference for supported timestamp fields and formats.
 
 ### Step 2: Surface patterns
 

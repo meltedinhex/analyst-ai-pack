@@ -6,6 +6,7 @@ description: 'Validates detection coverage by mapping Atomic Red Team tests to A
   or find detection gaps against tested techniques.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - detection-engineering

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -21,6 +22,12 @@ def _get(d: dict, *path, default=None):
         else:
             return default
     return cur
+
+
+def _defang(value: str) -> str:
+    value = re.sub(r"https?://", lambda match: match[0].lower().replace("http", "hxxp"),
+                   value, flags=re.I)
+    return value.replace("[.]", ".").replace(".", "[.]").replace("@", "[at]")
 
 
 def summarize(report: dict) -> dict:
@@ -53,9 +60,10 @@ def summarize(report: dict) -> dict:
         "process_tree": proc_tree,
         "signatures": sigs,
         "iocs": {
-            "hosts": [h.get("ip") if isinstance(h, dict) else h for h in hosts],
-            "domains": [d for d in domains if d],
-            "urls": [u for u in http if u],
+            "hosts": [_defang(h.get("ip") if isinstance(h, dict) else h)
+                      for h in hosts if (h.get("ip") if isinstance(h, dict) else h)],
+            "domains": [_defang(d) for d in domains if d],
+            "urls": [_defang(u) for u in http if u],
         },
         "dropped_files": drops,
     }

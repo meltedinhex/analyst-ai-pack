@@ -14,12 +14,13 @@ from __future__ import annotations
 
 import argparse
 import glob
+import json
 import os
 import re
 import sys
 
 REQUIRED_FIELDS = ["name", "description", "domain", "subdomain", "tags", "version",
-                   "author", "license"]
+                   "author", "license", "mitre_attack", "sample_handling"]
 
 ALLOWED_SUBDOMAINS = {
     "lab-foundations",
@@ -28,7 +29,7 @@ ALLOWED_SUBDOMAINS = {
     "threat-hunting",
 }
 
-# Required body sections, in order. "Safety & Handling" is optional (sample-handling only).
+# Safety is inserted after Prerequisites when sample_handling is true.
 REQUIRED_SECTIONS = [
     "When to Use",
     "Prerequisites",
@@ -43,6 +44,13 @@ ATTACK_RE = re.compile(r"^T\d{4}(\.\d{3})?$")
 D3FEND_RE = re.compile(r"^D3-[A-Z]{1,6}$")
 CAR_RE = re.compile(r"^CAR-\d{4}-\d{2}-\d{3}$")
 DESCRIPTION_MIN_CHARS = 50
+SEMVER_NUMBER = r"(?:0|[1-9][0-9]*)"
+SEMVER_PRERELEASE = r"(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+SEMVER_RE = re.compile(
+    rf"{SEMVER_NUMBER}\.{SEMVER_NUMBER}\.{SEMVER_NUMBER}"
+    rf"(?:-{SEMVER_PRERELEASE}(?:\.{SEMVER_PRERELEASE})*)?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?"
+)
 
 RED = "\033[91m"
 GREEN = "\033[92m"
@@ -66,6 +74,9 @@ def _find_quote_close(segment: str, quote: str):
     i = 0
     n = len(segment)
     while i < n:
+        if quote == '"' and segment[i] == "\\":
+            i += 2
+            continue
         if segment[i] == quote:
             if quote == "'" and i + 1 < n and segment[i + 1] == "'":
                 i += 2  # escaped doubled quote; skip both characters
@@ -76,7 +87,60 @@ def _find_quote_close(segment: str, quote: str):
 
 
 def _unescape_quoted(value: str, quote: str) -> str:
-    return value.replace("''", "'") if quote == "'" else value
+    return value.replace("''", "'") if quote == "'" else json.loads('"' + value + '"')
+
+
+def _parse_scalar(value: str):
+    value = value.strip()
+    if value.startswith(("'", '"')):
+        quote = value[0]
+        close = _find_quote_close(value[1:], quote)
+        if close is None:
+            raise ValueError("unterminated quoted scalar")
+        tail = value[close + 2:].strip()
+        if tail and not tail.startswith("#"):
+            raise ValueError("unexpected text after quoted scalar")
+        return _unescape_quoted(value[1:close + 1], quote)
+    if value.startswith(("[", "{")):
+        raise ValueError("nested collections are not supported")
+    value = re.split(r"\s+#", value, maxsplit=1)[0].strip()
+    if re.search(r":(?:\s|$)", value):
+        raise ValueError("nested mappings are not supported; quote scalar text containing ': '")
+    if value.lower() in ("true", "false"):
+        return value.lower() == "true"
+    if value.lower() in ("null", "~") or not value:
+        return None
+    if re.fullmatch(r"[-+]?[0-9]+", value):
+        return int(value)
+    if re.fullmatch(r"[-+]?(?:[0-9]+\.[0-9]*|\.[0-9]+|[0-9]+)(?:[eE][-+]?[0-9]+)?", value):
+        return float(value)
+    if re.fullmatch(r"[-+]?0[xX][0-9a-fA-F]+|[-+]?0[oO][0-7]+|[-+]?0[bB][01]+", value):
+        return int(value, 0)
+    return value
+
+
+def _parse_inline_list(value: str) -> list:
+    match = re.fullmatch(r"\[(.*)\](?:[ \t]+#.*)?", value)
+    if not match:
+        raise ValueError("malformed inline list")
+    inner = match[1]
+    items = []
+    start = i = 0
+    while i < len(inner):
+        if inner[i] in "'\"":
+            close = _find_quote_close(inner[i + 1:], inner[i])
+            if close is None:
+                raise ValueError("unterminated quoted list item")
+            i += close + 2
+        elif inner[i] == ",":
+            items.append(_parse_scalar(inner[start:i]))
+            start = i + 1
+            i += 1
+        else:
+            i += 1
+    if inner[start:].strip():
+        items.append(_parse_scalar(inner[start:]))
+    return items
 
 
 def read_frontmatter(text: str):
@@ -87,16 +151,24 @@ def read_frontmatter(text: str):
     multi-line single/double-quoted scalars (continuation lines joined with a space).
     Returns ``(data, error)``; ``data`` is ``None`` when frontmatter is missing/malformed.
     """
-    if not text.startswith("---"):
+    try:
+        return _read_frontmatter(text)
+    except ValueError as exc:
+        return None, str(exc)
+
+
+def _read_frontmatter(text: str):
+    opening = re.match(r"\A---[ \t]*\r?\n", text)
+    if opening is None:
         return None, "missing frontmatter (file must start with '---')"
-    end = text.find("\n---", 3)
-    if end == -1:
+    closing = re.search(r"^---[ \t]*\r?$", text[opening.end():], re.MULTILINE)
+    if closing is None:
         return None, "unterminated frontmatter (no closing '---')"
-    block = text[3:end].strip("\n")
+    block = text[opening.end():opening.end() + closing.start()].strip("\r\n")
 
     data: dict = {}
     current_key: str | None = None
-    list_values: list[str] = []
+    list_values: list = []
     in_folded = False
     folded_lines: list[str] = []
     in_quoted = False
@@ -138,6 +210,9 @@ def read_frontmatter(text: str):
                 quoted_parts.append(stripped)
             else:
                 quoted_parts.append(stripped[:close])
+                tail = stripped[close + 1:].strip()
+                if tail and not tail.startswith("#"):
+                    raise ValueError(f"{current_key}: unexpected text after quoted scalar")
                 store_quoted()
             continue
 
@@ -148,21 +223,36 @@ def read_frontmatter(text: str):
                 folded_lines.append(stripped)
             continue
 
+        if not stripped or stripped.startswith("#"):
+            continue
+
         if stripped.startswith("- "):
-            list_values.append(stripped[2:].strip().strip("'\""))
+            if current_key is None:
+                raise ValueError("list item without a parent field")
+            try:
+                list_values.append(_parse_scalar(stripped[2:]))
+            except ValueError as exc:
+                raise ValueError(f"{current_key}: {exc}") from exc
             continue
 
         if ":" in stripped and not indented:
             flush_list()
             key, _, value = stripped.partition(":")
             current_key = key.strip()
+            if current_key in data:
+                raise ValueError(f"duplicate frontmatter field '{current_key}'")
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", current_key):
+                raise ValueError(f"invalid frontmatter field '{current_key}'")
             value = value.strip()
+            data[current_key] = None
             if value in (">-", ">", "|", "|-"):
                 in_folded = True
                 folded_lines = []
-            elif value.startswith("[") and value.endswith("]"):
-                items = value[1:-1].split(",")
-                data[current_key] = [i.strip().strip("'\"") for i in items if i.strip()]
+            elif value.startswith("["):
+                try:
+                    data[current_key] = _parse_inline_list(value)
+                except ValueError as exc:
+                    raise ValueError(f"{current_key}: {exc}") from exc
                 current_key = None
             elif value and value[0] in "'\"":
                 quote = value[0]
@@ -174,23 +264,49 @@ def read_frontmatter(text: str):
                     quote_char = quote
                     quoted_parts = [rest]
                 else:
+                    tail = rest[close + 1:].strip()
+                    if tail and not tail.startswith("#"):
+                        raise ValueError(f"{current_key}: unexpected text after quoted scalar")
                     data[current_key] = _unescape_quoted(rest[:close], quote)
                     current_key = None
             elif value:
-                data[current_key] = value.strip("'\"")
+                try:
+                    data[current_key] = _parse_scalar(value)
+                except ValueError as exc:
+                    raise ValueError(f"{current_key}: {exc}") from exc
                 current_key = None
             # else: bare key, expect a block list on following lines
             continue
+        raise ValueError(f"unsupported frontmatter syntax: {stripped}")
 
     flush_list()
     flush_folded()
     if in_quoted:
-        store_quoted()
+        return None, f"unterminated quoted scalar for '{current_key}'"
     return data, None
 
 
+def _without_code_blocks(body: str) -> str:
+    lines = []
+    fence = ""
+    for line in body.splitlines(keepends=True):
+        match = re.match(r" {0,3}(`{3,}|~{3,})(.*)$", line)
+        hidden = bool(fence)
+        if not fence:
+            if match:
+                fence = match[1]
+                hidden = True
+        elif (match and match[1][0] == fence[0] and len(match[1]) >= len(fence)
+              and not match[2].strip()):
+            fence = ""
+        lines.append(re.sub(r"[^\r\n]", " ", line) if hidden else line)
+    return re.sub(r"<!--.*?(?:-->|\Z)", lambda match: re.sub(r"[^\r\n]", " ", match[0]),
+                  "".join(lines), flags=re.DOTALL)
+
+
 def _extract_sections(body: str) -> list[str]:
-    return [m.group(1).strip() for m in re.finditer(r"^##\s+(.+)$", body, re.MULTILINE)]
+    return [m.group(1).strip() for m in re.finditer(
+        r"^##[ \t]+(.+)$", _without_code_blocks(body), re.MULTILINE)]
 
 
 def lint_skill(skill_dir: str) -> list[str]:
@@ -214,65 +330,114 @@ def lint_skill(skill_dir: str) -> list[str]:
         if field not in data or data[field] in (None, "", []):
             errors.append(f"{folder}: missing required field '{field}'")
 
-    # name matches folder and is kebab-case
-    name = data.get("name", "")
-    if name and not KEBAB_RE.match(str(name)):
-        errors.append(f"{folder}: 'name' must be kebab-case (got '{name}')")
-    if name and name != folder:
+    for field in ("name", "description", "domain", "subdomain", "version", "author", "license"):
+        value = data.get(field)
+        if field in data and (not isinstance(value, str) or not value.strip()):
+            errors.append(f"{folder}: '{field}' must be a nonempty string")
+
+    name = data.get("name")
+    if isinstance(name, str) and (len(name) > 64 or not KEBAB_RE.fullmatch(name)):
+        errors.append(f"{folder}: 'name' must be kebab-case and at most 64 characters")
+    if isinstance(name, str) and name != folder:
         errors.append(f"{folder}: 'name' ({name}) must match folder name ({folder})")
+    if name == "skill-template":
+        errors.append(f"{folder}: replace the skill-template placeholders before publishing")
 
     # domain / subdomain
     if data.get("domain") != "cybersecurity":
         errors.append(f"{folder}: 'domain' must be 'cybersecurity'")
     subdomain = data.get("subdomain")
-    if subdomain and subdomain not in ALLOWED_SUBDOMAINS:
+    if isinstance(subdomain, str) and subdomain not in ALLOWED_SUBDOMAINS:
         errors.append(
             f"{folder}: 'subdomain' '{subdomain}' not in {sorted(ALLOWED_SUBDOMAINS)}"
         )
 
-    # description length
-    desc = data.get("description", "")
-    if desc and len(desc) < DESCRIPTION_MIN_CHARS:
-        errors.append(
-            f"{folder}: 'description' too short (<{DESCRIPTION_MIN_CHARS} chars)"
-        )
+    desc = data.get("description")
+    if isinstance(desc, str):
+        if not DESCRIPTION_MIN_CHARS <= len(desc) <= 1024:
+            errors.append(f"{folder}: 'description' must contain 50-1024 characters")
+        if not re.search(r"\bActivates (?:for|when)\s+\S.*[.!?]$",
+                         " ".join(desc.split())):
+            errors.append(f"{folder}: 'description' must end with an activation trigger "
+                          "('Activates for ...' or 'Activates when ...')")
+    version = data.get("version")
+    if isinstance(version, str) and not SEMVER_RE.fullmatch(version):
+        errors.append(f"{folder}: 'version' must be a semantic version")
+    if data.get("license") != "Apache-2.0":
+        errors.append(f"{folder}: 'license' must be 'Apache-2.0'")
+    if "sample_handling" in data and not isinstance(data["sample_handling"], bool):
+        errors.append(f"{folder}: 'sample_handling' must be an unquoted true or false")
 
     # tags is a list of 3-8
     tags = data.get("tags")
     if isinstance(tags, list):
         if not (3 <= len(tags) <= 8):
             errors.append(f"{folder}: expected 3-8 tags (got {len(tags)})")
-    elif "tags" not in [e.split(":")[0] for e in errors]:
+        if any(not isinstance(tag, str) or not KEBAB_RE.fullmatch(tag) for tag in tags):
+            errors.append(f"{folder}: 'tags' must contain lowercase kebab-case strings")
+        elif len(set(tags)) != len(tags):
+            errors.append(f"{folder}: 'tags' must not contain duplicates")
+    elif "tags" in data:
         errors.append(f"{folder}: 'tags' must be a list")
 
-    # mitre_attack required and well-formed
-    attack = data.get("mitre_attack")
-    if not attack:
-        errors.append(f"{folder}: missing 'mitre_attack' (at least one technique)")
-    elif isinstance(attack, list):
-        for tid in attack:
-            if not ATTACK_RE.match(str(tid)):
-                errors.append(f"{folder}: invalid ATT&CK id '{tid}'")
-
-    # optional framework lists, validated when present
-    for fld, rx, label in (("d3fend", D3FEND_RE, "D3FEND"), ("car", CAR_RE, "CAR")):
+    for fld, rx, label, placeholder in (
+            ("mitre_attack", ATTACK_RE, "ATT&CK", "T0000"),
+            ("d3fend", D3FEND_RE, "D3FEND", "D3-XXX"),
+            ("car", CAR_RE, "CAR", "CAR-0000-00-000")):
+        if fld not in data:
+            continue
         vals = data.get(fld)
-        if isinstance(vals, list):
-            for v in vals:
-                if not rx.match(str(v)):
-                    errors.append(f"{folder}: invalid {label} id '{v}'")
+        if not isinstance(vals, list):
+            errors.append(f"{folder}: '{fld}' must be a list of strings")
+            continue
+        if fld == "mitre_attack" and not vals:
+            errors.append(f"{folder}: 'mitre_attack' must contain at least one technique")
+        for value in vals:
+            if not isinstance(value, str) or not rx.fullmatch(value) or value == placeholder:
+                errors.append(f"{folder}: '{fld}' contains invalid {label} id {value!r}")
+        if all(isinstance(value, str) for value in vals) and len(set(vals)) != len(vals):
+            errors.append(f"{folder}: '{fld}' must not contain duplicate IDs")
+    if "references" in data and (
+            not isinstance(data["references"], list)
+            or any(not isinstance(value, str) or not value.strip()
+                   for value in data["references"])):
+        errors.append(f"{folder}: 'references' must be a list of nonempty strings")
 
     # body section presence + order
-    body = text[text.find("\n---", 3) + 4:]
-    found = _extract_sections(body)
-    found_required = [s for s in found if s in REQUIRED_SECTIONS]
-    missing = [s for s in REQUIRED_SECTIONS if s not in found]
+    body = re.split(r"^---[ \t]*\r?$", text, maxsplit=2, flags=re.MULTILINE)[-1]
+    visible_body = _without_code_blocks(body)
+    found = _extract_sections(visible_body)
+    expected = list(REQUIRED_SECTIONS)
+    if data.get("sample_handling") is True or "Safety & Handling" in found:
+        expected.insert(2, "Safety & Handling")
+    found_required = [s for s in found if s in expected]
+    missing = [s for s in expected if s not in found]
     if missing:
         errors.append(f"{folder}: missing body sections: {', '.join(missing)}")
-    else:
-        order = [REQUIRED_SECTIONS.index(s) for s in found_required]
-        if order != sorted(order):
-            errors.append(f"{folder}: body sections out of order: {found_required}")
+    order = [expected.index(s) for s in found_required]
+    if order != sorted(order):
+        errors.append(f"{folder}: body sections out of order: {found_required}")
+    for section in expected:
+        if found.count(section) > 1:
+            errors.append(f"{folder}: duplicate body section: {section}")
+    headings = list(re.finditer(r"^##[ \t]+(.+)$", visible_body, re.MULTILINE))
+    sections = {}
+    for index, heading in enumerate(headings):
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(body)
+        section = heading[1].strip()
+        content = visible_body[heading.end():end].strip()
+        sections[section] = content
+        if section not in ("When to Use", "Safety & Handling"):
+            content = re.sub(r"<!--.*?(?:-->|\Z)", "", body[heading.end():end],
+                             flags=re.DOTALL)
+            content = re.sub(r"^ {0,3}(?:`{3,}|~{3,})[^\r\n]*$", "", content,
+                             flags=re.MULTILINE).strip()
+        if section in expected and not content:
+            errors.append(f"{folder}: empty body section: {section}")
+    boundary_text = re.sub(r"`+[^`\n]*`+", "", sections.get("When to Use", ""))
+    boundary = re.search(r"\bDo not use\b(.*)", boundary_text, re.IGNORECASE)
+    if boundary is None or not boundary[1].strip("*_ :;.!?-"):
+        errors.append(f"{folder}: 'When to Use' must include an explicit 'Do not use' boundary")
 
     # companion files
     if not os.path.isfile(os.path.join(skill_dir, "scripts", "analyst.py")):

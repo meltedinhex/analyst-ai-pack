@@ -6,6 +6,7 @@ description: 'Performs fast first-pass triage of an unknown file to decide depth
   or suspicious file.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: true
 tags:
   - malware
   - triage

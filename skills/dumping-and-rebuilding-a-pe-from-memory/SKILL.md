@@ -6,6 +6,7 @@ description: 'Rebuilds a usable PE file from a memory dump by fixing the section
   process dump into an analyzable file.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - unpacking

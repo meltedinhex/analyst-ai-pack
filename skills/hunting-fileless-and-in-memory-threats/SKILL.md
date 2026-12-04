@@ -6,6 +6,7 @@ description: 'Hunts for fileless and in-memory threats by correlating PowerShell
   registry-resident and reflective-loading activity.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - fileless

@@ -6,6 +6,7 @@ description: 'Analyzes API call traces from a sandbox or API monitor (JSON) to g
   API logs, or identify behavior from Win32/Native API calls.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - dynamic-analysis

@@ -6,6 +6,7 @@ description: 'Automates batch reverse engineering by generating Ghidra analyzeHe
   with Ghidra, or generate an analyzeHeadless command and post-script.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - ghidra

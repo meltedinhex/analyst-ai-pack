@@ -6,6 +6,7 @@ description: 'Bypasses anti-VM and sandbox checks during analysis by locating th
   detection, or make an evasive sample run for analysis.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - anti-vm

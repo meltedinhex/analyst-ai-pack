@@ -6,6 +6,7 @@ description: 'Analyzes position-independent code and shellcode by identifying Ge
   identify PIC techniques, or understand how shellcode resolves APIs without imports.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - position-independent-code

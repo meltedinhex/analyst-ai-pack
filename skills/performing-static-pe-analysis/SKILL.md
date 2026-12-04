@@ -6,6 +6,7 @@ description: 'Extracts structure and indicators from a Windows PE file without e
   inspect imports and headers.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware
   - static-analysis

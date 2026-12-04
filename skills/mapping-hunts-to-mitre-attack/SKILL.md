@@ -6,6 +6,7 @@ description: 'Maps hunts and detections to MITRE ATT&CK for coverage analysis: t
   heatmap, or find detection gaps by technique.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - mitre-attack

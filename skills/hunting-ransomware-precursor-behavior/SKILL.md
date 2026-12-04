@@ -6,6 +6,7 @@ description: 'Hunts for ransomware precursor behavior that precedes encryption â
   precursors, detect shadow-copy deletion, or find pre-encryption recovery sabotage.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - ransomware

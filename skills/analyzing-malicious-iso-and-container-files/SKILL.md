@@ -6,6 +6,7 @@ description: 'Analyzes malicious ISO, IMG, VHD, and similar container files used
   delivery file, or find payloads hidden inside a disk image attachment.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - iso

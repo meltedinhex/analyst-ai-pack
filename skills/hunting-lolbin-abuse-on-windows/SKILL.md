@@ -6,6 +6,7 @@ description: 'Hunts for living-off-the-land binary (LOLBin) abuse in Windows pro
   execution, or find suspicious certutil/mshta/regsvr32 usage.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - lolbin

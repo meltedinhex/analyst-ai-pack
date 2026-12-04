@@ -23,6 +23,10 @@ statically and never executes the sample.
 
 ### `check(path)`
 Returns whether an embedded signature exists and the WIN_CERTIFICATE header fields.
+DOS/PE header offsets, optional-header sizes, directory counts, certificate-table
+alignment/ranges, and certificate lengths are checked before reading. Invalid or
+truncated input returns an `error` record; the CLI prints it as JSON and exits `2`.
+A well-formed unsigned PE still exits `0`. Signature presence is not cryptographic trust.
 
 ## Usage
 

@@ -6,6 +6,7 @@ description: 'Builds Zeek-based network hunting analytics by writing scripts and
   Zeek logs for threats.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - zeek

@@ -6,6 +6,7 @@ description: 'Analyzes two modern delivery techniques: malicious OneNote (.one) 
   HTML smuggling, or extract a smuggled/embedded payload.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - onenote

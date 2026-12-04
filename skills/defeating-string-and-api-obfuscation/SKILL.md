@@ -6,6 +6,7 @@ description: 'Recovers obfuscated strings and resolves dynamically loaded APIs i
   API hashing in a binary.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - obfuscation
@@ -43,6 +44,12 @@ absence of readable strings is itself a sign of obfuscation.
 
 - A disassembler/decompiler to read the decode routine, plus the bundled XOR/hash tooling.
 - Optionally FLOSS for automated stack/decoded-string recovery.
+
+## Safety & Handling
+
+- Read sample bytes and recovered strings inside an isolated analysis lab.
+- Treat decoded scripts, commands, and URLs as untrusted data; do not execute or visit them.
+- Preserve the original sample and defang recovered network indicators before sharing.
 
 ## Workflow
 

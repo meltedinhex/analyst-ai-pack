@@ -6,6 +6,7 @@ description: 'Writes and validates Suricata/Snort IDS rules for network-based ma
   Snort signatures, or build network detection rules from IOCs or C2 patterns.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - suricata

@@ -6,6 +6,7 @@ description: 'Collects volatile evidence from a potentially compromised host in 
   evidence, perform live response, or capture host state before shutdown.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: true
 tags:
   - lab-foundations
   - live-response

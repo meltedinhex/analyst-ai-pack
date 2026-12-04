@@ -6,6 +6,7 @@ description: 'Extracts indicators of compromise from raw analysis artifacts: par
   analysis output, pull indicators from a report, or harvest atomic indicators.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: false
 tags:
   - lab-foundations
   - ioc

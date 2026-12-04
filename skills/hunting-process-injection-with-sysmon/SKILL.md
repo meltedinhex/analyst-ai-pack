@@ -6,6 +6,7 @@ description: 'Hunts for process injection using Sysmon telemetry: correlating Cr
   injection, analyze Sysmon EID 8/10, or detect code injection on Windows.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - process-injection

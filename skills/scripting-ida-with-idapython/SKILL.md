@@ -6,6 +6,7 @@ description: 'Automates IDA Pro analysis with IDAPython by generating scripts th
   automation, or run IDA in batch/headless mode.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - ida-pro

@@ -6,6 +6,7 @@ description: 'Summarizes runtime behavior of a sample from Procmon-style operati
   or profile process/file/registry activity from a sandbox run.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - dynamic-analysis

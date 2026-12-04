@@ -6,6 +6,7 @@ description: 'Reverse engineers binaries using radare2/rizin interactively, cove
   and disassemble a sample in r2.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - radare2

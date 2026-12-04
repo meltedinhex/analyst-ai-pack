@@ -6,6 +6,7 @@ description: 'Deobfuscates malicious PowerShell by decoding -EncodedCommand, rev
   commands or scripts.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware
   - powershell

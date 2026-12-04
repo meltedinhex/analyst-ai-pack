@@ -6,6 +6,7 @@ description: 'Uses YARA to classify and triage samples at scale: applying rule s
   classify samples by signature.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware
   - yara
@@ -44,6 +45,13 @@ quality and can over-match. Corroborate with behavior or code analysis.
 - A curated rule set (your own plus vetted public rules). Avoid blindly merging large noisy
   collections.
 - Samples in neutralized form inside the lab.
+
+## Safety & Handling
+
+- Scan neutralized samples inside an isolated analysis lab; YARA reads files and must not
+  be used as a reason to open or execute matching samples.
+- Keep the sample corpus in controlled storage, separate from known-clean control files.
+- Treat matched strings as untrusted data and defang network indicators before sharing results.
 
 ## Workflow
 

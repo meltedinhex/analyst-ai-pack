@@ -47,6 +47,7 @@ cp -r templates/skill-template skills/<skill-name>
 | `description` | yes | 1–3 sentences, ≥ 50 chars, ends with activation trigger |
 | `domain` | yes | always `cybersecurity` |
 | `subdomain` | yes | one of `lab-foundations`, `malware-analysis`, `reverse-engineering`, `threat-hunting` |
+| `sample_handling` | yes | unquoted `true` or `false`; describes the whole workflow, not just its helper script |
 | `tags` | yes | 3–8 lowercase tags |
 | `version` | yes | semver, start at `1.0.0` |
 | `author` | yes | your handle |
@@ -69,6 +70,30 @@ cp -r templates/skill-template skills/<skill-name>
 
 Keep steps concrete: name the actual tools, flags, and artifacts. Avoid generic advice.
 
+Set `sample_handling: true` when the workflow opens, stores, extracts, scans, or emulates
+malware samples, decoded payloads, or sample-bearing memory, or prepares a lab for doing so.
+Use `false` for workflows limited to exported text, logs, CFGs, indicators, or rule/plan
+generation. Consider the complete procedure: a scaffolding helper does not make a workflow
+sample-free if its validation step scans a malicious corpus. Retain safety precautions for
+non-sample workflows where appropriate.
+
+The linter requires a nonempty `Safety & Handling` section between `Prerequisites` and
+`Workflow` when `sample_handling` is true. Every skill needs an explicit `Do not use`
+boundary in `When to Use`; text inside code fences, inline code, or HTML comments does
+not satisfy it. Safety guidance must also be visible prose, not a hidden comment or example.
+Required sections must be nonempty, unique, and in order.
+
+Metadata checks enforce semantic versions (including valid prerelease/build suffixes),
+3-8 unique lowercase kebab-case string tags, `Apache-2.0`, and correctly typed framework
+ID lists. `mitre_attack` must be nonempty; `d3fend` and `car` are optional lists.
+Template sentinel IDs are rejected. ID syntax validation does not establish that an ID
+exists or is current; authors must still verify mappings against the framework release.
+
+Frontmatter uses the documented flat scalar/list subset of YAML. Boolean and numeric
+values retain their types; quote numeric-looking values only when strings are intended.
+Duplicate keys, malformed delimiters, unterminated quotes, and unsupported nested
+collections fail explicitly. Folded and multiline quoted strings are supported.
+
 ## Authoring checklist
 
 - [ ] Folder + `SKILL.md` + `scripts/analyst.py` + `references/api-reference.md` + `LICENSE`
@@ -86,17 +111,20 @@ Keep steps concrete: name the actual tools, flags, and artifacts. Avoid generic 
 ```bash
 python tools/lint-skills.py skills/<skill-name>      # one skill
 python tools/lint-skills.py --all                    # everything
+python tools/test-lint-skills.py                      # positive/negative schema regression tests
 python tools/build-index.py                          # regenerate index.json
 python tools/build-index.py --check                  # CI: fail if index is stale
 python tools/build-catalog.py                        # regenerate CATALOG.md
 python tools/build-navigator-layer.py                # regenerate the ATT&CK layer
 python tools/smoke-test.py                            # run every analyst.py (--help + fixtures)
 python -m unittest discover -s tools -p 'test_*.py'    # CLI regression tests
+python tools/test-reliability.py                      # offline malformed-input/correlation tests
 ruff check skills/<skill-name>/scripts                # lint tooling
 ```
 
 A pull request should pass `lint-skills.py --all`, the `--check` modes
-(`build-index.py`, `build-catalog.py`, `build-navigator-layer.py`), `smoke-test.py`, and
+(`build-index.py`, `build-catalog.py`, `build-navigator-layer.py`), `smoke-test.py`,
+`test-reliability.py`, `test-lint-skills.py`, and
 `ruff`. These run automatically in CI (`.github/workflows/ci.yml`).
 
 ## Commit and PR

@@ -21,6 +21,9 @@ RE_HASH = re.compile(r"^[a-f0-9]{32}$|^[a-f0-9]{40}$|^[a-f0-9]{64}$", re.I)
 
 
 def classify(ind: str) -> str:
+    ind = ind.replace("[.]", ".").replace("[at]", "@")
+    ind = re.sub(r"^hxxps?://", lambda match: match[0].lower().replace("hxxp", "http"),
+                 ind, flags=re.I)
     if RE_HASH.match(ind):
         return "hash"
     if RE_URL.match(ind):
@@ -37,10 +40,10 @@ def classify(ind: str) -> str:
 def defang(ind: str, kind: str) -> str:
     if kind == "hash":
         return ind  # hashes are inert; no defang needed
-    out = ind.replace("http://", "hxxp://").replace("https://", "hxxps://")
+    out = re.sub(r"https?://", lambda match: match[0].lower().replace("http", "hxxp"),
+                 ind, flags=re.I)
     out = out.replace("@", "[at]")
-    # defang only the last few dots minimally but consistently: all dots bracketed
-    out = out.replace(".", "[.]")
+    out = out.replace("[.]", ".").replace(".", "[.]")
     return out
 
 
@@ -53,7 +56,8 @@ def process(lines: list[str]) -> dict:
             continue
         seen.add(ind)
         kind = classify(ind)
-        records.append({"type": kind, "value": ind, "defanged": defang(ind, kind)})
+        safe = defang(ind, kind)
+        records.append({"type": kind, "value": safe, "defanged": safe})
     return {"count": len(records), "indicators": records}
 
 

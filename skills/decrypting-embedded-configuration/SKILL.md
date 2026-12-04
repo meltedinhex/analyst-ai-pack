@@ -6,6 +6,7 @@ description: 'Decrypts statically embedded malware configuration blobs by trying
   blob, or brute-force a configuration encryption scheme.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - config-extraction

@@ -6,6 +6,7 @@ description: 'Deobfuscates malicious JavaScript from droppers, web pages, and HT
   deobfuscate JavaScript, decode obfuscated JS, or analyze a malicious script dropper.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - javascript

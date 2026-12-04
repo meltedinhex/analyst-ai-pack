@@ -6,6 +6,7 @@ description: 'Enriches indicators with context from threat-intel sources: planni
   add threat context, or plan indicator lookups safely.'
 domain: cybersecurity
 subdomain: lab-foundations
+sample_handling: false
 tags:
   - lab-foundations
   - ioc

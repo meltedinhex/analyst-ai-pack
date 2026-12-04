@@ -24,10 +24,14 @@ URIs, sleep/jitter, watermark, pipe name). It reads bytes only.
 ### `extract_config(data)`
 Tries XOR keys 1–255, finds the decoded settings table (anchored on the BeaconType entry),
 and returns the parsed config plus the recovered key.
+Malformed candidates are rejected without aborting the scan, including when a later
+table under the same key is valid. The recovered `C2Server` is defanged for sharing.
 
 ### `_parse_table(buf)`
 Walks TLV entries (index, type, length, value), mapping known indices to names. Returns
 `None` on malformed data so the brute-force can reject wrong keys.
+Every TLV value must fit in the remaining buffer; duplicate setting indices and partial
+entries are rejected. A table must contain at least five complete entries.
 
 ## Usage
 

@@ -6,6 +6,7 @@ description: 'Runs a sample in an instrumented sandbox to observe behavior: proc
   or behavioral analysis, or interpret sandbox output.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware
   - dynamic-analysis

@@ -6,6 +6,7 @@ description: 'Reverse engineers ARM/AArch64 malware by identifying the architect
   handle ARM/Thumb instruction-set decoding.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - arm

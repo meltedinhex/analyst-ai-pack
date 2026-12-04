@@ -6,6 +6,7 @@ description: 'Reverse engineers malware written in less-common compiled language
   an exotic binary, or analyze Crystal/V/Zig/D compiled samples.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - nim

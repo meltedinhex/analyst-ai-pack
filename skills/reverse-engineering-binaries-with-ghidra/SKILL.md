@@ -6,6 +6,7 @@ description: 'Uses Ghidra to disassemble and decompile a binary, navigate to key
   Ghidra, decompile a binary, or script Ghidra headless analysis.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - ghidra

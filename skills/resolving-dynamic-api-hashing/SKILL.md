@@ -6,6 +6,7 @@ description: 'Resolves dynamically hashed Windows API names by brute-forcing obs
   hashing routine.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: false
 tags:
   - reverse-engineering
   - api-hashing

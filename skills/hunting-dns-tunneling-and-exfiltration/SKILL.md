@@ -6,6 +6,7 @@ description: 'Detects DNS-based tunneling and data exfiltration in DNS logs: sco
   analyze suspicious DNS query patterns.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - dns

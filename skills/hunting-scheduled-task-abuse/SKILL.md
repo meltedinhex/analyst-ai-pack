@@ -6,6 +6,7 @@ description: 'Hunts for malicious scheduled task persistence by analyzing task r
   via the Task Scheduler.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - scheduled-task

@@ -6,6 +6,7 @@ description: 'Analyzes the PE Rich header and related compiler artifacts to fing
   build toolchain.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - pe

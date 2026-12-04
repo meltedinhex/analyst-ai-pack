@@ -6,6 +6,7 @@ description: 'Reverses proprietary command-and-control protocols: locating send/
   decode beacon traffic, or document a malware command structure.'
 domain: cybersecurity
 subdomain: reverse-engineering
+sample_handling: true
 tags:
   - reverse-engineering
   - command-and-control
@@ -44,6 +45,13 @@ analyzer directly instead of reversing from scratch.
 
 - A disassembler/debugger and a network capture (PCAP) of the sample's traffic where possible.
 - The crypto/obfuscation skills for recovering keys and encodings.
+
+## Safety & Handling
+
+- Analyze samples and saved traffic only inside an isolated lab.
+- Decode captured messages offline; never replay them to live C2 infrastructure or open
+  connections to recovered endpoints.
+- Treat decoded payloads as untrusted evidence, preserve source hashes, and defang shared IOCs.
 
 ## Workflow
 

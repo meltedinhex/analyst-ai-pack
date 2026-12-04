@@ -6,6 +6,7 @@ description: 'Detects command-and-control beacons in network logs by analyzing c
   beaconing, find periodic callbacks, or analyze connection-interval regularity.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - command-and-control

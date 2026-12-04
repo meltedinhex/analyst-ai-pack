@@ -6,6 +6,7 @@ description: 'Analyzes suspected webshells (PHP, ASPX/ASP, JSP) by detecting dyn
   PHP/ASPX/JSP backdoor, or deobfuscate server-side malicious scripts.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - webshell

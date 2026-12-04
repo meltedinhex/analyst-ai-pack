@@ -6,6 +6,7 @@ description: 'Analyzes infostealer samples by mapping the browser, credential st
   or map stealer collection and exfiltration behavior.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - infostealer

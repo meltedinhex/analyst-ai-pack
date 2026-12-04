@@ -64,10 +64,12 @@ Keep the repo green — run before finishing:
 
 ```bash
 python tools/lint-skills.py --all          # schema + body-section linter
+python tools/test-lint-skills.py           # schema regression tests
 python tools/build-index.py                # regenerate index.json
 python tools/build-catalog.py              # regenerate CATALOG.md
 python tools/build-navigator-layer.py      # regenerate the ATT&CK layer
 python tools/smoke-test.py                 # run every analyst.py (--help + fixtures)
+python tools/test-reliability.py           # offline reliability regression tests
 ```
 
 Authoring rules (originality, sourcing, safety) are in [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -6,6 +6,7 @@ description: 'Converts a successful threat hunt into a durable detection by extr
   detection rule, or productionize hunt logic as a Sigma detection.'
 domain: cybersecurity
 subdomain: threat-hunting
+sample_handling: false
 tags:
   - threat-hunting
   - detection-engineering

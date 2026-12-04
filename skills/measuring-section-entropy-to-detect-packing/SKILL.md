@@ -6,6 +6,7 @@ description: 'Detects packing and encryption by measuring Shannon entropy across
   to measure entropy, detect packing, or assess whether a sample is compressed/encrypted.'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - malware-analysis
   - entropy

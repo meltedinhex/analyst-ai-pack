@@ -5,6 +5,7 @@ description: 'One to three sentences describing what this skill does and the con
   involved, and end with the trigger phrasing (e.g. "Activates for requests involving ...").'
 domain: cybersecurity
 subdomain: malware-analysis
+sample_handling: true
 tags:
   - tag-one
   - tag-two
@@ -27,7 +28,8 @@ references:
 # Skill Title
 
 > Replace every bracketed placeholder. Delete this quote block and the `Safety & Handling`
-> section if the skill does not touch live malware samples. Keep section order.
+> section if the skill does not touch malware samples, payloads, or sample-bearing memory.
+> Set `sample_handling: false` for an exclusively text/log/metadata workflow. Keep section order.
 
 ## When to Use
 
