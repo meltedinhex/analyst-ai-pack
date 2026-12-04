@@ -1,0 +1,60 @@
+{
+  "name": "AnalystAIPack Mobile Coverage",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "domain": "mobile-attack",
+  "metadata": [
+    {
+      "name": "ATT&CK release",
+      "value": "20.1"
+    },
+    {
+      "name": "Registry source commit",
+      "value": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7"
+    }
+  ],
+  "description": "ATT&CK mobile-attack mappings across the AnalystAIPack skill library. Technique score = number of skills that reference the technique; not verified detection or prevention coverage.",
+  "techniques": [
+    {
+      "techniqueID": "T1406",
+      "score": 1,
+      "comment": "AnalystAIPack skills: analyzing-android-dex-malware",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "skills",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1577",
+      "score": 1,
+      "comment": "AnalystAIPack skills: analyzing-android-dex-malware",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "skills",
+          "value": "1"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#f2f5fa",
+      "#66b1ff",
+      "#0d4a9e"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#205b8f",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

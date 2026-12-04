@@ -1,12 +1,22 @@
 {
-  "name": "AnalystAIPack Coverage",
+  "name": "AnalystAIPack Enterprise Coverage",
   "versions": {
-    "attack": "15",
-    "navigator": "5.1.0",
+    "attack": "20",
+    "navigator": "5.3.2",
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "ATT&CK technique coverage across the AnalystAIPack skill library. Technique score = number of skills that reference the technique.",
+  "metadata": [
+    {
+      "name": "ATT&CK release",
+      "value": "20.1"
+    },
+    {
+      "name": "Registry source commit",
+      "value": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7"
+    }
+  ],
+  "description": "ATT&CK enterprise-attack mappings across the AnalystAIPack skill library. Technique score = number of skills that reference the technique; not verified detection or prevention coverage.",
   "techniques": [
     {
       "techniqueID": "T1003",
@@ -382,13 +392,13 @@
     },
     {
       "techniqueID": "T1059",
-      "score": 25,
-      "comment": "AnalystAIPack skills: analyzing-android-dex-malware, analyzing-golang-malware-internals, analyzing-java-jar-malware, analyzing-rust-malware-internals, analyzing-webshells, automating-analysis-with-r2pipe, building-a-threat-hunt-hypothesis, establishing-telemetry-baselines, generating-capability-reports-with-capa, hunting-from-a-threat-intel-report, hunting-lolbin-abuse-on-windows, hunting-scheduled-task-abuse, hunting-wmi-event-subscription-persistence, mapping-hunts-to-mitre-attack, monitoring-process-and-file-behavior, operationalizing-a-hunt-into-a-detection, profiling-a-threat-actor-from-ttps, reverse-engineering-arm-binaries, reverse-engineering-binaries-with-binary-ninja, reverse-engineering-binaries-with-radare2-rizin, reverse-engineering-nim-and-other-exotic-binaries, scripting-ghidra-headless-analysis, scripting-ida-with-idapython, tuning-detections-to-reduce-false-positives, validating-detections-with-atomic-tests",
+      "score": 24,
+      "comment": "AnalystAIPack skills: analyzing-golang-malware-internals, analyzing-java-jar-malware, analyzing-rust-malware-internals, analyzing-webshells, automating-analysis-with-r2pipe, building-a-threat-hunt-hypothesis, establishing-telemetry-baselines, generating-capability-reports-with-capa, hunting-from-a-threat-intel-report, hunting-lolbin-abuse-on-windows, hunting-scheduled-task-abuse, hunting-wmi-event-subscription-persistence, mapping-hunts-to-mitre-attack, monitoring-process-and-file-behavior, operationalizing-a-hunt-into-a-detection, profiling-a-threat-actor-from-ttps, reverse-engineering-arm-binaries, reverse-engineering-binaries-with-binary-ninja, reverse-engineering-binaries-with-radare2-rizin, reverse-engineering-nim-and-other-exotic-binaries, scripting-ghidra-headless-analysis, scripting-ida-with-idapython, tuning-detections-to-reduce-false-positives, validating-detections-with-atomic-tests",
       "enabled": true,
       "metadata": [
         {
           "name": "skills",
-          "value": "25"
+          "value": "24"
         }
       ]
     },
@@ -756,18 +766,6 @@
       "techniqueID": "T1219",
       "score": 1,
       "comment": "AnalystAIPack skills: analyzing-rat-command-and-control",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "skills",
-          "value": "1"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1406",
-      "score": 1,
-      "comment": "AnalystAIPack skills: analyzing-android-dex-malware",
       "enabled": true,
       "metadata": [
         {
@@ -1149,18 +1147,6 @@
       ]
     },
     {
-      "techniqueID": "T1562.001",
-      "score": 1,
-      "comment": "AnalystAIPack skills: hunting-suspicious-powershell-execution",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "skills",
-          "value": "1"
-        }
-      ]
-    },
-    {
       "techniqueID": "T1564",
       "score": 1,
       "comment": "AnalystAIPack skills: setting-up-an-isolated-malware-analysis-lab",
@@ -1236,18 +1222,6 @@
       "techniqueID": "T1574",
       "score": 1,
       "comment": "AnalystAIPack skills: analyzing-loaders-and-droppers",
-      "enabled": true,
-      "metadata": [
-        {
-          "name": "skills",
-          "value": "1"
-        }
-      ]
-    },
-    {
-      "techniqueID": "T1577",
-      "score": 1,
-      "comment": "AnalystAIPack skills: analyzing-android-dex-malware",
       "enabled": true,
       "metadata": [
         {
@@ -1337,6 +1311,18 @@
         {
           "name": "skills",
           "value": "2"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685",
+      "score": 1,
+      "comment": "AnalystAIPack skills: hunting-suspicious-powershell-execution",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "skills",
+          "value": "1"
         }
       ]
     }

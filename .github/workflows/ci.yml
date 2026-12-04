@@ -33,7 +33,7 @@ jobs:
       - name: Verify index.json is current
         run: python tools/build-index.py --check
 
-      - name: Verify ATT&CK Navigator layer is current
+      - name: Verify Enterprise and Mobile Navigator layers are current
         run: python tools/build-navigator-layer.py --check
 
       - name: Verify CATALOG.md is current
@@ -54,5 +54,5 @@ jobs:
           python tools/analyst-pack.py stats
           python tools/analyst-pack.py list
 
-      - name: Test the analyst-pack CLI
+      - name: Test CLI and ATT&CK mapping regressions
         run: python -m unittest discover -s tools -p 'test_*.py'

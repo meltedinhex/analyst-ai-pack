@@ -15,6 +15,7 @@ tags:
 version: 1.0.0
 author: analyst-ai-pack
 license: Apache-2.0
+attack_domain: enterprise-attack
 mitre_attack:
   - T0000
 d3fend:

@@ -36,6 +36,8 @@ Keep the repo green and follow the conventions:
 - Frontmatter: `name` (kebab == folder), `description` (ends with an "Activates for …" trigger),
   `domain: cybersecurity`, `subdomain` (one of the four), `tags`, `version`, `author`, `license`,
   and framework IDs (`mitre_attack`, `d3fend`, optional `car`).
+- `attack_domain` defaults to `enterprise-attack`; declare `mobile-attack` for Mobile skills.
+  ATT&CK techniques must be active in the pinned offline registry and match the skill's domain.
 - Declare `sample_handling: true|false` for the whole workflow. A true value requires a
   nonempty `Safety & Handling` section between `Prerequisites` and `Workflow`.
 - Body sections in order: `When to Use` (with **Do not use**), `Prerequisites`,
@@ -49,6 +51,7 @@ python tools/test-lint-skills.py
 python tools/build-index.py && python tools/build-catalog.py && python tools/build-navigator-layer.py
 python tools/smoke-test.py
 python tools/test-reliability.py
+python -m unittest discover -s tools -p 'test_*.py'
 ```
 
 See `AGENTS.md` (full operating guide) and `CONTRIBUTING.md` (originality rules).

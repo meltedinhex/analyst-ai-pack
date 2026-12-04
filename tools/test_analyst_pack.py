@@ -59,6 +59,18 @@ class ShowTests(unittest.TestCase):
         self.assertIn("  usage: example scan", stdout)
         self.assertEqual(stderr, "")
 
+    def test_mobile_skill_displays_its_attack_domain(self):
+        skill = {"_name": "android", "attack_domain": "mobile-attack",
+                 "mitre_attack": ["T1406"]}
+        stdout = io.StringIO()
+        with (
+            patch.object(analyst_pack, "_load_skill", return_value=skill),
+            patch.object(analyst_pack.os.path, "isfile", return_value=False),
+            contextlib.redirect_stdout(stdout),
+        ):
+            self.assertEqual(analyst_pack.main(["show", "android"]), 0)
+        self.assertIn("ATT&CK domain: mobile-attack", stdout.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

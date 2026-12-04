@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generate a MITRE ATT&CK Navigator layer from skill frontmatter.
+"""Generate Enterprise and Mobile ATT&CK Navigator layers from skill frontmatter.
 
 Scans every skill's SKILL.md for `mitre_attack` techniques and writes an ATT&CK Navigator
 layer (https://mitre-attack.github.io/attack-navigator/) where each technique is scored by
 the number of AnalystAIPack skills that cover it. The per-technique comment lists those skills.
 
 Usage:
-    python tools/build-navigator-layer.py          # write mappings/attack-navigator-layer.json
-    python tools/build-navigator-layer.py --check   # fail if the layer is out of date (CI)
+    python tools/build-navigator-layer.py          # write both layers in mappings/
+    python tools/build-navigator-layer.py --check   # fail if either layer is out of date
 
 Reuses read_frontmatter from lint-skills.py so parsing stays consistent. Stdlib only.
 """
@@ -22,47 +22,58 @@ import sys
 from collections import defaultdict
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LAYER_PATH = os.path.join(REPO_ROOT, "mappings", "attack-navigator-layer.json")
+LAYER_FILENAMES = {
+    "enterprise-attack": "attack-navigator-layer.json",
+    "mobile-attack": "attack-navigator-mobile-layer.json",
+}
 
-# Pinned framework versions for reproducibility; bump when intentionally retargeting.
-ATTACK_VERSION = "15"
-NAVIGATOR_VERSION = "5.1.0"
+NAVIGATOR_VERSION = "5.3.2"
 LAYER_VERSION = "4.5"
 GRADIENT = ["#f2f5fa", "#66b1ff", "#0d4a9e"]
 
 
-def _load_parser():
+def _load_linter():
     path = os.path.join(REPO_ROOT, "tools", "lint-skills.py")
     spec = importlib.util.spec_from_file_location("lint_skills", path)
     module = importlib.util.module_from_spec(spec)
     assert spec and spec.loader
     spec.loader.exec_module(module)
-    return module.read_frontmatter
+    return module
 
 
-read_frontmatter = _load_parser()
+LINTER = _load_linter()
 
 
-def collect_technique_coverage() -> dict[str, list[str]]:
+def collect_technique_coverage(domain: str = "enterprise-attack") -> dict[str, list[str]]:
     """Return {techniqueID: [skill-name, ...]} sorted for determinism."""
+    if domain not in LAYER_FILENAMES:
+        raise ValueError(f"unsupported ATT&CK domain: {domain}")
     coverage: dict[str, set[str]] = defaultdict(set)
     for skill_dir in sorted(glob.glob(os.path.join(REPO_ROOT, "skills", "*"))):
+        if not os.path.isdir(skill_dir):
+            continue
         skill_md = os.path.join(skill_dir, "SKILL.md")
         if not os.path.isfile(skill_md):
-            continue
+            raise ValueError(f"{os.path.basename(skill_dir)}: missing SKILL.md")
         with open(skill_md, encoding="utf-8") as fh:
-            data, err = read_frontmatter(fh.read())
+            data, err = LINTER.read_frontmatter(fh.read())
         if err or not data:
-            print(f"warning: skipping {os.path.basename(skill_dir)}: {err}", file=sys.stderr)
+            raise ValueError(f"{os.path.basename(skill_dir)}: {err or 'empty frontmatter'}")
+        errors = LINTER.validate_attack_mapping(data)
+        if errors:
+            raise ValueError(f"{os.path.basename(skill_dir)}: {'; '.join(errors)}")
+        if data.get("attack_domain", "enterprise-attack") != domain:
             continue
         name = data.get("name", os.path.basename(skill_dir))
-        for tech in data.get("mitre_attack", []) or []:
-            coverage[str(tech)].add(name)
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError(f"{os.path.basename(skill_dir)}: name must be a nonempty string")
+        for tech in data["mitre_attack"]:
+            coverage[tech].add(name)
     return {tech: sorted(names) for tech, names in coverage.items()}
 
 
-def build_layer() -> dict:
-    coverage = collect_technique_coverage()
+def build_layer(domain: str = "enterprise-attack") -> dict:
+    coverage = collect_technique_coverage(domain)
     max_score = max((len(v) for v in coverage.values()), default=1)
     techniques = []
     for tech in sorted(coverage):
@@ -75,15 +86,21 @@ def build_layer() -> dict:
             "metadata": [{"name": "skills", "value": str(len(skills))}],
         })
     return {
-        "name": "AnalystAIPack Coverage",
+        "name": f"AnalystAIPack {'Enterprise' if domain == 'enterprise-attack' else 'Mobile'} Coverage",
         "versions": {
-            "attack": ATTACK_VERSION,
+            # Navigator indexes ATT&CK collections by major release only.
+            "attack": LINTER.read_attack_registry()["version"].split(".")[0],
             "navigator": NAVIGATOR_VERSION,
             "layer": LAYER_VERSION,
         },
-        "domain": "enterprise-attack",
-        "description": ("ATT&CK technique coverage across the AnalystAIPack skill library. "
-                        "Technique score = number of skills that reference the technique."),
+        "domain": domain,
+        "metadata": [
+            {"name": "ATT&CK release", "value": LINTER.read_attack_registry()["version"]},
+            {"name": "Registry source commit", "value": LINTER.read_attack_registry()["commit"]},
+        ],
+        "description": (f"ATT&CK {domain} mappings across the AnalystAIPack skill library. "
+                        "Technique score = number of skills that reference the technique; "
+                        "not verified detection or prevention coverage."),
         "techniques": techniques,
         "gradient": {"colors": GRADIENT, "minValue": 0, "maxValue": max_score},
         "legendItems": [],
@@ -104,24 +121,34 @@ def main(argv: list[str] | None = None) -> int:
                         help="verify the layer is current without writing")
     args = parser.parse_args(argv)
 
-    fresh = build_layer()
-    if args.check:
-        if not os.path.isfile(LAYER_PATH):
-            print("attack-navigator-layer.json missing; run: python tools/build-navigator-layer.py")
-            return 1
-        with open(LAYER_PATH, encoding="utf-8") as fh:
-            existing = json.load(fh)
-        if existing != fresh:
-            print("attack-navigator-layer.json is out of date; run: "
-                  "python tools/build-navigator-layer.py")
-            return 1
-        print(f"attack-navigator-layer.json is current ({len(fresh['techniques'])} techniques).")
-        return 0
-
-    os.makedirs(os.path.dirname(LAYER_PATH), exist_ok=True)
-    with open(LAYER_PATH, "w", encoding="utf-8") as fh:
-        fh.write(_serialize(fresh))
-    print(f"Wrote attack-navigator-layer.json with {len(fresh['techniques'])} technique(s).")
+    try:
+        layers = {domain: build_layer(domain) for domain in LAYER_FILENAMES}
+        stale = False
+        for domain, fresh in layers.items():
+            filename = LAYER_FILENAMES[domain]
+            path = os.path.join(REPO_ROOT, "mappings", filename)
+            if args.check:
+                if not os.path.isfile(path):
+                    print(f"{filename} missing; run: python tools/build-navigator-layer.py")
+                    stale = True
+                    continue
+                with open(path, encoding="utf-8") as fh:
+                    existing = json.load(fh)
+                if existing != fresh:
+                    print(f"{filename} is out of date; run: python tools/build-navigator-layer.py")
+                    stale = True
+                else:
+                    print(f"{filename} is current ({len(fresh['techniques'])} techniques).")
+            else:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(_serialize(fresh))
+                print(f"Wrote {filename} with {len(fresh['techniques'])} technique(s).")
+    except (OSError, ValueError) as exc:
+        print(f"Navigator generation failed: {exc}", file=sys.stderr)
+        return 1
+    if stale:
+        return 1
     return 0
 
 
