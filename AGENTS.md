@@ -56,7 +56,11 @@ output forward; defang before sharing.
 
 Skill frontmatter carries `mitre_attack`, `d3fend`, and (for hunts) `car` IDs. Use these to
 report coverage and to slot findings into detection engineering. The ATT&CK Navigator layer is
-at [`mappings/attack-navigator-layer.json`](mappings/attack-navigator-layer.json).
+at [`mappings/attack-navigator-layer.json`](mappings/attack-navigator-layer.json) for Enterprise
+and [`mappings/attack-navigator-mobile-layer.json`](mappings/attack-navigator-mobile-layer.json)
+for Mobile. `attack_domain` defaults to `enterprise-attack`; Mobile skills must declare
+`mobile-attack`. The linter checks active technique membership against the pinned offline
+registry. These layers show skill mappings, not verified detection coverage.
 
 ## If you add or edit a skill
 
@@ -67,7 +71,8 @@ python tools/lint-skills.py --all          # schema + body-section linter
 python tools/test-lint-skills.py           # schema regression tests
 python tools/build-index.py                # regenerate index.json
 python tools/build-catalog.py              # regenerate CATALOG.md
-python tools/build-navigator-layer.py      # regenerate the ATT&CK layer
+python tools/build-navigator-layer.py      # regenerate both ATT&CK layers
+python -m unittest discover -s tools -p 'test_*.py'  # CLI + ATT&CK regression tests
 python tools/smoke-test.py                 # run every analyst.py (--help + fixtures)
 python tools/test-reliability.py           # offline reliability regression tests
 ```

@@ -1,7 +1,7 @@
 {
   "name": "analyst-ai-pack",
   "version": "0.1.0",
-  "generated_at": "2026-06-23T16:19:10Z",
+  "generated_at": "2026-12-04T09:02:09Z",
   "domain": "cybersecurity",
   "total_skills": 118,
   "skills_by_subdomain": {
@@ -25,10 +25,10 @@
         "decompilation"
       ],
       "mitre_attack": [
-        "T1059",
         "T1406",
         "T1577"
       ],
+      "attack_domain": "mobile-attack",
       "path": "skills/analyzing-android-dex-malware"
     },
     {
@@ -48,6 +48,7 @@
         "T1055",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-api-call-traces"
     },
     {
@@ -66,6 +67,7 @@
         "T1553.002",
         "T1036.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-authenticode-signatures"
     },
     {
@@ -85,6 +87,7 @@
         "T1557",
         "T1056.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-banking-trojan-webinjects"
     },
     {
@@ -104,6 +107,7 @@
         "T1059.006",
         "T1587.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-compiled-python-malware"
     },
     {
@@ -123,6 +127,7 @@
         "T1543",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-cryptominer-malware"
     },
     {
@@ -143,6 +148,7 @@
         "T1620",
         "T1055"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-dotnet-malware-internals"
     },
     {
@@ -163,6 +169,7 @@
         "T1059.004",
         "T1129"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-elf-binaries-on-linux"
     },
     {
@@ -182,6 +189,7 @@
         "T1204.002",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-excel-4-macro-malware"
     },
     {
@@ -201,6 +209,7 @@
         "T1587.001",
         "T1059"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-golang-malware-internals"
     },
     {
@@ -220,6 +229,7 @@
         "T1539",
         "T1005"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-infostealer-credential-theft"
     },
     {
@@ -239,6 +249,7 @@
         "T1027",
         "T1620"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-java-jar-malware"
     },
     {
@@ -258,6 +269,7 @@
         "T1140",
         "T1574"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-loaders-and-droppers"
     },
     {
@@ -276,6 +288,7 @@
         "T1027",
         "T1059.002"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-mach-o-binaries-on-macos"
     },
     {
@@ -295,6 +308,7 @@
         "T1204.002",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-malicious-iso-and-container-files"
     },
     {
@@ -314,6 +328,7 @@
         "T1059.001",
         "T1059.003"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-malicious-lnk-files"
     },
     {
@@ -334,6 +349,7 @@
         "T1059.005",
         "T1204.002"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-malicious-office-macros"
     },
     {
@@ -353,6 +369,7 @@
         "T1204.002",
         "T1566.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-malicious-onenote-and-html-smuggling"
     },
     {
@@ -372,6 +389,7 @@
         "T1059.007",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-malicious-pdfs"
     },
     {
@@ -392,6 +410,7 @@
         "T1059.003",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-malicious-vbscript-and-wsf"
     },
     {
@@ -413,6 +432,7 @@
         "T1003",
         "T1056"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-malware-in-memory-with-volatility3"
     },
     {
@@ -432,6 +452,7 @@
         "T1106",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-pe-imports-and-exports"
     },
     {
@@ -451,6 +472,7 @@
         "T1027.007",
         "T1620"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-position-independent-code"
     },
     {
@@ -472,6 +494,7 @@
         "T1083",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-ransomware-encryption-behavior"
     },
     {
@@ -491,6 +514,7 @@
         "T1071",
         "T1105"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-rat-command-and-control"
     },
     {
@@ -510,6 +534,7 @@
         "T1587.001",
         "T1036"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-rich-header-and-compiler-artifacts"
     },
     {
@@ -529,6 +554,7 @@
         "T1587.001",
         "T1059"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-rust-malware-internals"
     },
     {
@@ -548,6 +574,7 @@
         "T1059",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-webshells"
     },
     {
@@ -567,6 +594,7 @@
         "T1014",
         "T1547.006"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-windows-driver-malware"
     },
     {
@@ -586,6 +614,7 @@
         "T1561.002",
         "T1561.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/analyzing-wiper-malware"
     },
     {
@@ -605,6 +634,7 @@
         "T1059",
         "T1587.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/automating-analysis-with-r2pipe"
     },
     {
@@ -622,6 +652,7 @@
       "mitre_attack": [
         "T1587"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/building-a-sample-management-workflow"
     },
     {
@@ -640,6 +671,7 @@
         "T1059",
         "T1071"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/building-a-threat-hunt-hypothesis"
     },
     {
@@ -659,6 +691,7 @@
         "T1027",
         "T1071"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/building-config-extractors"
     },
     {
@@ -678,6 +711,7 @@
         "T1095",
         "T1571"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/building-zeek-analytics-for-hunting"
     },
     {
@@ -697,6 +731,7 @@
         "T1497.001",
         "T1497.003"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/bypassing-anti-vm-and-sandbox-checks"
     },
     {
@@ -718,6 +753,7 @@
         "T1571",
         "T1095"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/capturing-and-analyzing-malware-network-traffic"
     },
     {
@@ -736,6 +772,7 @@
         "T1057",
         "T1049"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/collecting-volatile-evidence-from-a-suspect-host"
     },
     {
@@ -757,6 +794,7 @@
         "T1497",
         "T1055"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/debugging-malware-with-x64dbg"
     },
     {
@@ -776,6 +814,7 @@
         "T1027",
         "T1071"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/decrypting-embedded-configuration"
     },
     {
@@ -794,6 +833,7 @@
       "mitre_attack": [
         "T1071"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/defanging-and-sharing-iocs"
     },
     {
@@ -813,6 +853,7 @@
         "T1027.013",
         "T1140"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/defeating-control-flow-flattening"
     },
     {
@@ -833,6 +874,7 @@
         "T1140",
         "T1106"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/defeating-string-and-api-obfuscation"
     },
     {
@@ -852,6 +894,7 @@
         "T1027",
         "T1140"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/deobfuscating-malicious-javascript"
     },
     {
@@ -872,6 +915,7 @@
         "T1027",
         "T1140"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/deobfuscating-malicious-powershell"
     },
     {
@@ -891,6 +935,7 @@
         "T1055.001",
         "T1055.012"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/detecting-process-injection-in-memory"
     },
     {
@@ -910,6 +955,7 @@
         "T1497.001",
         "T1622"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/detecting-sandbox-evasion-behavior"
     },
     {
@@ -929,6 +975,7 @@
         "T1027",
         "T1588.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/diffing-malware-samples-to-find-changes"
     },
     {
@@ -948,6 +995,7 @@
         "T1014",
         "T1547.006"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/dissecting-boot-and-kernel-rootkits"
     },
     {
@@ -967,6 +1015,7 @@
         "T1620",
         "T1055.012"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/dumping-and-rebuilding-a-pe-from-memory"
     },
     {
@@ -986,6 +1035,7 @@
         "T1620",
         "T1055"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/emulating-shellcode-with-unicorn"
     },
     {
@@ -1005,6 +1055,7 @@
         "T1583",
         "T1071"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/enriching-iocs-with-threat-intel-sources"
     },
     {
@@ -1024,6 +1075,7 @@
         "T1071",
         "T1204"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/establishing-telemetry-baselines"
     },
     {
@@ -1041,6 +1093,7 @@
       "mitre_attack": [
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/extracting-and-classifying-strings"
     },
     {
@@ -1062,6 +1115,7 @@
         "T1027",
         "T1090"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/extracting-cobalt-strike-beacon-config"
     },
     {
@@ -1081,6 +1135,7 @@
         "T1140",
         "T1071"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/extracting-config-from-a-running-sample"
     },
     {
@@ -1100,6 +1155,7 @@
         "T1573",
         "T1486"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/extracting-encryption-keys-from-binaries"
     },
     {
@@ -1118,6 +1174,7 @@
         "T1071",
         "T1583"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/extracting-iocs-from-analysis-output"
     },
     {
@@ -1138,6 +1195,7 @@
         "T1106",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/generating-capability-reports-with-capa"
     },
     {
@@ -1156,6 +1214,7 @@
       "mitre_attack": [
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/handling-malware-samples-safely"
     },
     {
@@ -1174,6 +1233,7 @@
       "mitre_attack": [
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hashing-and-fingerprinting-files"
     },
     {
@@ -1193,6 +1253,7 @@
         "T1558.001",
         "T1207"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-active-directory-attacks"
     },
     {
@@ -1212,6 +1273,7 @@
         "T1110",
         "T1078"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-anomalous-authentication-patterns"
     },
     {
@@ -1232,6 +1294,7 @@
         "T1071",
         "T1573"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-c2-beaconing-with-frequency-analysis"
     },
     {
@@ -1251,6 +1314,7 @@
         "T1573",
         "T1090"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-cobalt-strike-traffic"
     },
     {
@@ -1270,6 +1334,7 @@
         "T1003",
         "T1003.002"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-credential-dumping-activity"
     },
     {
@@ -1289,6 +1354,7 @@
         "T1560.001",
         "T1560"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-data-staging-and-archiving"
     },
     {
@@ -1309,6 +1375,7 @@
         "T1048.003",
         "T1572"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-dns-tunneling-and-exfiltration"
     },
     {
@@ -1328,6 +1395,7 @@
         "T1071.001",
         "T1573"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-domain-fronting-and-cdn-abuse"
     },
     {
@@ -1347,6 +1415,7 @@
         "T1620",
         "T1112"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-fileless-and-in-memory-threats"
     },
     {
@@ -1366,6 +1435,7 @@
         "T1071",
         "T1547"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-from-a-threat-intel-report"
     },
     {
@@ -1385,6 +1455,7 @@
         "T1558",
         "T1550.003"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-kerberoasting-and-ticket-attacks"
     },
     {
@@ -1404,6 +1475,7 @@
         "T1021.003",
         "T1570"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-lateral-movement-over-smb-and-wmi"
     },
     {
@@ -1423,6 +1495,7 @@
         "T1105",
         "T1059"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-lolbin-abuse-on-windows"
     },
     {
@@ -1444,6 +1517,7 @@
         "T1053.005",
         "T1546.003"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-persistence-mechanisms-on-windows"
     },
     {
@@ -1463,6 +1537,7 @@
         "T1543.002",
         "T1098.004"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-persistence-on-linux"
     },
     {
@@ -1483,6 +1558,7 @@
         "T1055.001",
         "T1055.012"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-process-injection-with-sysmon"
     },
     {
@@ -1502,6 +1578,7 @@
         "T1489",
         "T1486"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-ransomware-precursor-behavior"
     },
     {
@@ -1521,6 +1598,7 @@
         "T1053",
         "T1059"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-scheduled-task-abuse"
     },
     {
@@ -1539,8 +1617,9 @@
       "mitre_attack": [
         "T1059.001",
         "T1027",
-        "T1562.001"
+        "T1685"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-suspicious-powershell-execution"
     },
     {
@@ -1560,6 +1639,7 @@
         "T1048",
         "T1571"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-unusual-outbound-connections"
     },
     {
@@ -1579,6 +1659,7 @@
         "T1047",
         "T1059"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/hunting-wmi-event-subscription-persistence"
     },
     {
@@ -1599,6 +1680,7 @@
         "T1497.001",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/identifying-anti-debugging-techniques"
     },
     {
@@ -1618,6 +1700,7 @@
         "T1486",
         "T1573"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/identifying-cryptographic-routines-in-binaries"
     },
     {
@@ -1636,6 +1719,7 @@
         "T1036.008",
         "T1036"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/identifying-file-types-and-formats"
     },
     {
@@ -1655,6 +1739,7 @@
         "T1140",
         "T1620"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/manually-unpacking-a-packed-binary"
     },
     {
@@ -1674,6 +1759,7 @@
         "T1047",
         "T1071"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/mapping-hunts-to-mitre-attack"
     },
     {
@@ -1692,6 +1778,7 @@
         "T1027.002",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/measuring-section-entropy-to-detect-packing"
     },
     {
@@ -1711,6 +1798,7 @@
         "T1112",
         "T1059"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/monitoring-process-and-file-behavior"
     },
     {
@@ -1730,6 +1818,7 @@
         "T1071",
         "T1053"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/operationalizing-a-hunt-into-a-detection"
     },
     {
@@ -1751,6 +1840,7 @@
         "T1547",
         "T1497"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/performing-dynamic-analysis-in-a-sandbox"
     },
     {
@@ -1771,6 +1861,7 @@
         "T1129",
         "T1140"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/performing-static-pe-analysis"
     },
     {
@@ -1790,6 +1881,7 @@
         "T1041",
         "T1105"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/pivoting-on-iocs-across-data-sources"
     },
     {
@@ -1809,6 +1901,7 @@
         "T1071",
         "T1583"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/profiling-a-threat-actor-from-ttps"
     },
     {
@@ -1828,6 +1921,7 @@
         "T1620",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/recovering-injected-code-and-shellcode"
     },
     {
@@ -1847,6 +1941,7 @@
         "T1106",
         "T1140"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/resolving-dynamic-api-hashing"
     },
     {
@@ -1866,6 +1961,7 @@
         "T1059",
         "T1587.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/reverse-engineering-arm-binaries"
     },
     {
@@ -1885,6 +1981,7 @@
         "T1059",
         "T1587.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/reverse-engineering-binaries-with-binary-ninja"
     },
     {
@@ -1905,6 +2002,7 @@
         "T1140",
         "T1480"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/reverse-engineering-binaries-with-ghidra"
     },
     {
@@ -1924,6 +2022,7 @@
         "T1059",
         "T1587.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/reverse-engineering-binaries-with-radare2-rizin"
     },
     {
@@ -1944,6 +2043,7 @@
         "T1095",
         "T1573"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/reverse-engineering-custom-c2-protocols"
     },
     {
@@ -1963,6 +2063,7 @@
         "T1587.001",
         "T1059"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/reverse-engineering-nim-and-other-exotic-binaries"
     },
     {
@@ -1983,6 +2084,7 @@
         "T1106",
         "T1027"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/reverse-engineering-shellcode"
     },
     {
@@ -2002,6 +2104,7 @@
         "T1027",
         "T1587.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/scanning-samples-with-yara"
     },
     {
@@ -2020,6 +2123,7 @@
         "T1071",
         "T1078"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/scoping-an-incident-from-a-single-indicator"
     },
     {
@@ -2039,6 +2143,7 @@
         "T1059",
         "T1587.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/scripting-ghidra-headless-analysis"
     },
     {
@@ -2058,6 +2163,7 @@
         "T1059",
         "T1620"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/scripting-ida-with-idapython"
     },
     {
@@ -2077,6 +2183,7 @@
         "T1564",
         "T1497"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/setting-up-an-isolated-malware-analysis-lab"
     },
     {
@@ -2096,6 +2203,7 @@
         "T1480",
         "T1140"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/solving-malware-with-symbolic-execution"
     },
     {
@@ -2115,6 +2223,7 @@
         "T1583.001",
         "T1071"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/tracking-adversary-infrastructure"
     },
     {
@@ -2134,6 +2243,7 @@
         "T1027",
         "T1140"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/triaging-an-unknown-sample"
     },
     {
@@ -2153,6 +2263,7 @@
         "T1071",
         "T1053"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/tuning-detections-to-reduce-false-positives"
     },
     {
@@ -2173,6 +2284,7 @@
         "T1140",
         "T1480"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/unpacking-upx-and-common-packers"
     },
     {
@@ -2192,6 +2304,7 @@
         "T1003",
         "T1053"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/validating-detections-with-atomic-tests"
     },
     {
@@ -2210,6 +2323,7 @@
       "mitre_attack": [
         "T1587"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/writing-a-malware-analysis-report"
     },
     {
@@ -2228,6 +2342,7 @@
         "T1059.001",
         "T1547.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/writing-sigma-detection-rules"
     },
     {
@@ -2247,6 +2362,7 @@
         "T1095",
         "T1571"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/writing-suricata-and-snort-rules"
     },
     {
@@ -2265,6 +2381,7 @@
         "T1027.001",
         "T1587.001"
       ],
+      "attack_domain": "enterprise-attack",
       "path": "skills/writing-yara-rules-from-reversed-code"
     }
   ]

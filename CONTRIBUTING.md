@@ -52,7 +52,8 @@ cp -r templates/skill-template skills/<skill-name>
 | `version` | yes | semver, start at `1.0.0` |
 | `author` | yes | your handle |
 | `license` | yes | `Apache-2.0` |
-| `mitre_attack` | yes | ≥ 1 valid `Txxxx` / `Txxxx.yyy` id |
+| `mitre_attack` | yes | ≥ 1 active `Txxxx` / `Txxxx.yyy` id in the pinned ATT&CK registry |
+| `attack_domain` | optional | `enterprise-attack` (default) or `mobile-attack`; applies to every `mitre_attack` ID in this skill |
 | `d3fend` | optional | `D3-XXX` ids where a countermeasure applies |
 | `car` | optional | `CAR-YYYY-MM-NNN` ids for hunting/detection skills |
 | `references` | optional | source list (full list also goes in `references/`) |
@@ -86,8 +87,13 @@ Required sections must be nonempty, unique, and in order.
 Metadata checks enforce semantic versions (including valid prerelease/build suffixes),
 3-8 unique lowercase kebab-case string tags, `Apache-2.0`, and correctly typed framework
 ID lists. `mitre_attack` must be nonempty; `d3fend` and `car` are optional lists.
-Template sentinel IDs are rejected. ID syntax validation does not establish that an ID
-exists or is current; authors must still verify mappings against the framework release.
+Template sentinel IDs are rejected. ATT&CK mappings are checked offline against the
+official v20.1 technique registry in `mappings/attack-techniques.json`: unknown,
+revoked, deprecated, and wrong-domain techniques fail validation. Declare
+`attack_domain: mobile-attack` for Mobile workflows; omitting it preserves Enterprise
+behavior. D3FEND and CAR checks remain syntax-only. Registry membership does not prove
+that a technique is relevant to the procedure; authors must still verify that relationship.
+See [mappings/README.md](mappings/README.md) for registry provenance and refresh steps.
 
 Frontmatter uses the documented flat scalar/list subset of YAML. Boolean and numeric
 values retain their types; quote numeric-looking values only when strings are intended.
@@ -115,9 +121,9 @@ python tools/test-lint-skills.py                      # positive/negative schema
 python tools/build-index.py                          # regenerate index.json
 python tools/build-index.py --check                  # CI: fail if index is stale
 python tools/build-catalog.py                        # regenerate CATALOG.md
-python tools/build-navigator-layer.py                # regenerate the ATT&CK layer
+python tools/build-navigator-layer.py                # regenerate Enterprise + Mobile layers
 python tools/smoke-test.py                            # run every analyst.py (--help + fixtures)
-python -m unittest discover -s tools -p 'test_*.py'    # CLI regression tests
+python -m unittest discover -s tools -p 'test_*.py'    # CLI + ATT&CK mapping regression tests
 python tools/test-reliability.py                      # offline malformed-input/correlation tests
 ruff check skills/<skill-name>/scripts                # lint tooling
 ```

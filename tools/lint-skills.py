@@ -18,6 +18,11 @@ import json
 import os
 import re
 import sys
+from functools import lru_cache
+
+ATTACK_DOMAINS = ("enterprise-attack", "mobile-attack")
+ATTACK_DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                "mappings", "attack-techniques.json")
 
 REQUIRED_FIELDS = ["name", "description", "domain", "subdomain", "tags", "version",
                    "author", "license", "mitre_attack", "sample_handling"]
@@ -309,6 +314,55 @@ def _extract_sections(body: str) -> list[str]:
         r"^##[ \t]+(.+)$", _without_code_blocks(body), re.MULTILINE)]
 
 
+@lru_cache(maxsize=1)
+def read_attack_registry() -> dict:
+    with open(ATTACK_DATA_PATH, encoding="utf-8") as fh:
+        registry = json.load(fh)
+    if not isinstance(registry, dict) or not isinstance(registry.get("version"), str):
+        raise ValueError("ATT&CK registry must contain a release version")
+    domains = registry.get("domains")
+    if not isinstance(domains, dict):
+        raise ValueError("ATT&CK registry must contain technique domains")
+    for domain in ATTACK_DOMAINS:
+        techniques = domains.get(domain)
+        if not isinstance(techniques, dict) or not techniques:
+            raise ValueError(f"ATT&CK registry missing technique data for {domain}")
+        if any(not ATTACK_RE.fullmatch(technique)
+               or status not in ("active", "revoked", "deprecated")
+               for technique, status in techniques.items()):
+            raise ValueError(f"ATT&CK registry contains invalid technique data for {domain}")
+    return registry
+
+
+def validate_attack_mapping(data: dict) -> list[str]:
+    domain = data.get("attack_domain", "enterprise-attack")
+    if not isinstance(domain, str) or domain not in ATTACK_DOMAINS:
+        return [f"'attack_domain' must be one of {', '.join(ATTACK_DOMAINS)}"]
+    techniques = data.get("mitre_attack")
+    if not isinstance(techniques, list) or not techniques:
+        return ["'mitre_attack' must be a nonempty list of strings"]
+    registry = read_attack_registry()
+    errors = []
+    seen = set()
+    for technique in techniques:
+        if not isinstance(technique, str) or not ATTACK_RE.fullmatch(technique):
+            errors.append(f"'mitre_attack' contains invalid ATT&CK id {technique!r}")
+            continue
+        if technique in seen:
+            errors.append(f"'mitre_attack' must not contain duplicate IDs: {technique}")
+        seen.add(technique)
+        status = registry["domains"][domain].get(technique)
+        if status is None:
+            other_domains = [other for other in ATTACK_DOMAINS
+                             if technique in registry["domains"][other]]
+            detail = f" (belongs to {', '.join(other_domains)})" if other_domains else ""
+            errors.append(f"'mitre_attack': unknown technique {technique} in {domain}{detail}")
+        elif status != "active":
+            errors.append(f"'mitre_attack': {technique} is {status} in {domain} "
+                          f"at ATT&CK v{registry['version']}")
+    return errors
+
+
 def lint_skill(skill_dir: str) -> list[str]:
     """Return a list of error strings for one skill directory (empty == valid)."""
     errors: list[str] = []
@@ -380,8 +434,8 @@ def lint_skill(skill_dir: str) -> list[str]:
     elif "tags" in data:
         errors.append(f"{folder}: 'tags' must be a list")
 
+    errors.extend(f"{folder}: {error}" for error in validate_attack_mapping(data))
     for fld, rx, label, placeholder in (
-            ("mitre_attack", ATTACK_RE, "ATT&CK", "T0000"),
             ("d3fend", D3FEND_RE, "D3FEND", "D3-XXX"),
             ("car", CAR_RE, "CAR", "CAR-0000-00-000")):
         if fld not in data:
@@ -390,8 +444,6 @@ def lint_skill(skill_dir: str) -> list[str]:
         if not isinstance(vals, list):
             errors.append(f"{folder}: '{fld}' must be a list of strings")
             continue
-        if fld == "mitre_attack" and not vals:
-            errors.append(f"{folder}: 'mitre_attack' must contain at least one technique")
         for value in vals:
             if not isinstance(value, str) or not rx.fullmatch(value) or value == placeholder:
                 errors.append(f"{folder}: '{fld}' contains invalid {label} id {value!r}")
@@ -478,7 +530,11 @@ def main(argv: list[str] | None = None) -> int:
 
     total_errors = 0
     for skill_dir in targets:
-        errs = lint_skill(skill_dir)
+        try:
+            errs = lint_skill(skill_dir)
+        except (OSError, ValueError) as exc:
+            print(f"Skill validation failed: {exc}", file=sys.stderr)
+            return 2
         folder = os.path.basename(os.path.normpath(skill_dir))
         if errs:
             total_errors += len(errs)

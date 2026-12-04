@@ -168,6 +168,24 @@ class SkillLintTests(unittest.TestCase):
             with self.subTest(replacement=replacement):
                 self.assertTrue(self.errors((FRONTMATTER + BODY).replace(original, replacement)))
 
+    def test_attack_ids_must_be_active_in_the_declared_domain(self):
+        for technique, message in (("T9999", "unknown"), ("T1406", "enterprise-attack"),
+                                   ("T1562.001", "revoked"), ("T1026", "deprecated")):
+            with self.subTest(technique=technique):
+                self.assert_rejected((FRONTMATTER + BODY).replace("T1027", technique),
+                                     message)
+        mobile = FRONTMATTER.replace("mitre_attack: [T1027]",
+                                     "attack_domain: mobile-attack\nmitre_attack: [T1406]")
+        self.assertEqual(self.errors(mobile + BODY), [])
+        self.assert_rejected(mobile.replace("T1406", "T1059") + BODY, "mobile-attack")
+
+    def test_attack_domain_is_a_supported_string(self):
+        for domain in ("unknown", "true", "[enterprise-attack]", "''"):
+            with self.subTest(domain=domain):
+                self.assert_rejected(
+                    FRONTMATTER.replace("mitre_attack:", f"attack_domain: {domain}\nmitre_attack:")
+                    + BODY, "attack_domain")
+
     def test_scalar_fields_and_tags_are_typed(self):
         for original, replacement, field in (
             ("subdomain: malware-analysis", "subdomain: [malware-analysis]", "subdomain"),

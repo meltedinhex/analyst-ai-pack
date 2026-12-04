@@ -62,6 +62,7 @@ def collect_skills() -> list[dict]:
             "subdomain": data.get("subdomain", ""),
             "tags": data.get("tags", []),
             "mitre_attack": data.get("mitre_attack", []),
+            "attack_domain": data.get("attack_domain", "enterprise-attack"),
             "path": rel,
         })
     return skills

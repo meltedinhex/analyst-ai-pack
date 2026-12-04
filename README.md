@@ -118,6 +118,12 @@ Skills map to **MITRE ATT&CK**, **MITRE D3FEND**, and **MITRE CAR** (for hunts) 
 frontmatter — frameworks chosen because they fit reverse engineering, malware analysis, and
 threat hunting better than compliance checklists.
 
+ATT&CK mappings are validated offline against pinned official v20.1 technique data.
+Enterprise is the default; Mobile skills declare `attack_domain: mobile-attack`.
+Separate [Enterprise](mappings/attack-navigator-layer.json) and
+[Mobile](mappings/attack-navigator-mobile-layer.json) Navigator layers show how many skills
+reference each active technique, not demonstrated detection coverage.
+
 ## Quick start
 
 ```bash

@@ -20,13 +20,14 @@ license: Apache-2.0
 mitre_attack:
   - T1059.001
   - T1027
-  - T1562.001
+  - T1685
 d3fend:
   - D3-SBV
   - D3-DA
 references:
   - 'PowerShell script block logging — https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_logging_windows'
   - 'MITRE ATT&CK T1059.001 PowerShell — https://attack.mitre.org/techniques/T1059/001/'
+  - 'MITRE ATT&CK T1685 Disable or Modify Tools — https://attack.mitre.org/techniques/T1685/'
 ---
 
 # Hunting Suspicious PowerShell Execution

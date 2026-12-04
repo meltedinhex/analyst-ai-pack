@@ -108,6 +108,7 @@ def cmd_show(args) -> int:
     print(f"subdomain: {s.get('subdomain', '')}")
     print(f"tags:      {', '.join(s.get('tags') or [])}")
     print(f"ATT&CK:    {', '.join(s.get('mitre_attack') or []) or '-'}")
+    print(f"ATT&CK domain: {s.get('attack_domain', 'enterprise-attack')}")
     print(f"D3FEND:    {', '.join(s.get('d3fend') or []) or '-'}")
     print(f"\n{_summary(s.get('description', ''))}")
     script = os.path.join(skill_dir, "scripts", "analyst.py")

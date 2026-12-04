@@ -69,6 +69,7 @@ def collect() -> dict[str, list[dict]]:
             "name": data.get("name", os.path.basename(skill_dir)),
             "summary": _first_sentence(data.get("description", "")),
             "attack": data.get("mitre_attack", []) or [],
+            "attack_domain": data.get("attack_domain", "enterprise-attack"),
             "path": f"{rel}/SKILL.md",
         })
     for skills in by_subdomain.values():
@@ -107,6 +108,8 @@ def build_catalog() -> str:
         lines.append("|---|---|---|")
         for s in skills:
             attack = ", ".join(s["attack"]) if s["attack"] else "—"
+            if s["attack_domain"] != "enterprise-attack":
+                attack += f" ({s['attack_domain']})"
             summary = s["summary"].replace("|", "\\|")
             lines.append(f"| [`{s['name']}`]({s['path']}) | {summary} | {attack} |")
         lines.append("")
